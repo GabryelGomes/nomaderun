@@ -1,3 +1,4 @@
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { useEffect, useMemo, useRef } from 'react';
 import { View } from 'react-native';
 import MapView, { Circle, Marker, Polygon, Polyline } from 'react-native-maps';
@@ -6,6 +7,7 @@ import { zoneOf } from '@/domain/grid';
 import { palette } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
+import TerritoryMapMapLibre from './territory-map-maplibre';
 import { HEAT_RINGS, heatColor, mapLayers } from './territory-map.layers';
 import type { TerritoryMapProps } from './territory-map.types';
 
@@ -41,7 +43,7 @@ const toCoords = (ring: { lat: number; lng: number }[]) => ring.map(toCoord);
  * one React component per region is fine around a neighborhood, not for a whole city.
  * Regions are not tappable themselves: a tap is turned into the zone under the finger (same rule as the server).
  */
-export default function TerritoryMap(props: TerritoryMapProps) {
+function GoogleTerritoryMap(props: TerritoryMapProps) {
   const {
     zones,
     center,
@@ -181,4 +183,17 @@ export default function TerritoryMap(props: TerritoryMapProps) {
       </MapView>
     </View>
   );
+}
+
+/**
+ * Android sem a chave do Google Maps (APK de teste, `extra.androidMap = 'maplibre'`): o mapa MapLibre + OpenFreeMap,
+ * o mesmo da web. O Expo Go traz a própria chave do Google, então lá continua o react-native-maps.
+ */
+export const usesMapLibre = (os = process.env.EXPO_OS, androidMap = (Constants.expoConfig?.extra as { androidMap?: string } | undefined)?.androidMap, env = Constants.executionEnvironment) =>
+  os === 'android' && androidMap === 'maplibre' && env !== ExecutionEnvironment.StoreClient;
+
+const MAPLIBRE = usesMapLibre();
+
+export default function TerritoryMap(props: TerritoryMapProps) {
+  return MAPLIBRE ? <TerritoryMapMapLibre {...props} /> : <GoogleTerritoryMap {...props} />;
 }
