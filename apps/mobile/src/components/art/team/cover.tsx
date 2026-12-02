@@ -208,11 +208,26 @@ export function TeamCover({ team, width = 390, variant = 'card', animated = fals
       ) : null}
       {!textless && variant === 'card' ? (
         // F8 onda D: em 1 linha, a 1ª frase da bio saía cortada nas 3 larguras ("A onça que corre no comp…").
-        <Text
-          numberOfLines={2}
-          style={{ position: 'absolute', right: COVER_TEXT.inset.right * k, bottom: COVER_TEXT.inset.bottom * k, left: 120 * k, fontFamily: fonts.text, fontSize: COVER_TEXT.bioSize, lineHeight: COVER_TEXT.bioLineHeight, color: ART.ink, opacity: COVER_TEXT.bioOpacity, textAlign: 'right' }}>
-          {bio.mascot} · {bio.bio[0]}
-        </Text>
+        // 6ª bateria (DEF-001): a frase ficava sobre os prédios neon; uma faixa escura atrás garante a leitura.
+        <View
+          style={{ position: 'absolute', right: (COVER_TEXT.inset.right - 6) * k, bottom: (COVER_TEXT.inset.bottom - 4) * k, left: 116 * k, alignItems: 'flex-end' }}>
+          <Text
+            numberOfLines={2}
+            style={{
+              fontFamily: fonts.text,
+              fontSize: COVER_TEXT.bioSize,
+              lineHeight: COVER_TEXT.bioLineHeight,
+              color: ART.ink,
+              textAlign: 'right',
+              backgroundColor: 'rgba(7,7,8,0.78)',
+              borderRadius: 6,
+              overflow: 'hidden',
+              paddingHorizontal: 6 * k,
+              paddingVertical: 2 * k,
+            }}>
+            {bio.mascot} · {bio.bio[0]}
+          </Text>
+        </View>
       ) : null}
     </View>
   );

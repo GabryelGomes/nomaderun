@@ -5,7 +5,8 @@ import { factions, palette, territoryOpacity } from '@/theme/tokens';
 
 import type { HeatSpot, TerritoryMapProps } from './territory-map.types';
 
-export type RegionLayer = { key: string; rings: LatLng[][]; color: string; opacity: number };
+/** `edge`: opacidade da borda e do halo (1; 0,3 com o território apagado sob o mapa de calor). */
+export type RegionLayer = { key: string; rings: LatLng[][]; color: string; opacity: number; edge: number };
 export type ContestedLayer = { id: string; ring: LatLng[]; color: string };
 
 export type MapLayers = {
@@ -19,13 +20,14 @@ export type MapLayers = {
  * What both maps draw (pesquisa 06): the H3 grid stays in the rules, never on screen.
  * Same-team zones become one smooth region; a contested zone is a dashed blob in the attacker's color.
  */
-export function mapLayers({ zones, myFaction, onlyMine, explored }: Pick<TerritoryMapProps, 'zones' | 'myFaction' | 'onlyMine' | 'explored'>): MapLayers {
+export function mapLayers({ zones, myFaction, onlyMine, explored, dimTerritory }: Pick<TerritoryMapProps, 'zones' | 'myFaction' | 'onlyMine' | 'explored' | 'dimTerritory'>): MapLayers {
   const visible = onlyMine ? zones.filter((z) => z.owner === myFaction) : zones;
   const regions = territoryRegions(visible.filter((z) => !z.blocked)).map((r, i) => ({
     key: `${r.owner}-${i}`,
     rings: r.rings,
     color: factions[r.owner].color,
-    opacity: r.owner === myFaction ? territoryOpacity.mine : territoryOpacity.other,
+    opacity: (r.owner === myFaction ? territoryOpacity.mine : territoryOpacity.other) * (dimTerritory ? 0.35 : 1),
+    edge: dimTerritory ? 0.3 : 1,
   }));
   const contested = visible
     .filter((z): z is typeof z & { attacker: FactionId } => z.attacker !== null && !z.blocked)

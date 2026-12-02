@@ -14,7 +14,7 @@ import { functionsFetchError, functionsHttpError, runFunction } from './function
 import { DemoQuery, type Gate } from './postgrest';
 import { DemoChannel } from './realtime';
 import { DEMO_RPC_HANDLERS } from './rpc';
-import { DEFAULT_SCENARIO, INITIAL_SCENARIO, scenarioLatency, type DemoScenario } from './scenario';
+import { DEFAULT_SCENARIO, INITIAL_SCENARIO, rememberedAccount, scenarioLatency, type DemoScenario } from './scenario';
 import { settleSeededRuns } from './server';
 
 export type DemoClientOptions = {
@@ -23,6 +23,8 @@ export type DemoClientOptions = {
   clock?: () => number;
   /** Latência em ms; o padrão vem do roteiro (`lento` = 2,5 s). */
   latencyMs?: number;
+  /** Restaura a conta criada no cadastro desta aba (só o cliente do app; testes e capturas não). */
+  restoreAccount?: boolean;
 };
 
 export type DemoClient = {
@@ -63,7 +65,14 @@ export function createDemoClient(opts: DemoClientOptions = {}): DemoClient {
     moderator: scenario === 'moderador',
   });
   settleSeededRuns(db);
-  const auth = new DemoAuth(db, scenario !== 'primeira-abertura');
+  // Conta criada no cadastro desta aba (DEF-001): ao recarregar, volta a mesma conta nova, com o nome e o time dela.
+  const account = scenario === 'vazio' && opts.restoreAccount ? rememberedAccount() : null;
+  const me = account ? db.profile(db.world.me.id) : null;
+  if (me && account) {
+    if (account.username) me.username = account.username;
+    if (account.faction) me.faction = account.faction;
+  }
+  const auth = new DemoAuth(db, scenario !== 'primeira-abertura', account?.email);
   const latency = opts.latencyMs ?? scenarioLatency(scenario);
   const failing = scenario === 'erro' || scenario === 'offline';
   const channels = new Set<DemoChannel>();
@@ -167,7 +176,7 @@ let current: DemoClient | null = null;
 
 /** Cliente de demonstração único do processo (roteiro lido da URL na web: `?cenario=`). */
 export function getDemoClient(): DemoClient {
-  if (!current) current = createDemoClient({ scenario: INITIAL_SCENARIO });
+  if (!current) current = createDemoClient({ scenario: INITIAL_SCENARIO, restoreAccount: true });
   return current;
 }
 

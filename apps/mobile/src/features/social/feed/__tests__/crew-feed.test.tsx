@@ -2,7 +2,7 @@
  * `<CrewFeed>` sobre o servidor de demonstração (repositório real, sem rede): 6 corridas da crew, "Bora!"
  * otimista, item próprio só leitura e os estados sem crew, indisponível e erro.
  */
-import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
+import { afterAll, afterEach, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- fábricas do jest.mock só podem usar require */
@@ -36,11 +36,25 @@ afterAll(() => {
   globalThis.fetch = realFetch;
 });
 
+// Desmonta o que cada teste montou (timers e assinaturas não sobrevivem ao fim do arquivo; DF17).
+const mounted = new Set<ReactTestRenderer>();
+afterEach(() => {
+  for (const r of mounted) {
+    try {
+      act(() => r.unmount());
+    } catch {
+      // já desmontado pelo próprio teste
+    }
+  }
+  mounted.clear();
+});
+
 async function mount(el: React.ReactElement): Promise<ReactTestRenderer> {
   let r: ReactTestRenderer | undefined;
   await act(async () => {
     r = create(el);
   });
+  mounted.add(r!);
   // A resposta do servidor de demonstração chega no microtask seguinte.
   await act(async () => {
     await new Promise((res) => setTimeout(res, 0));

@@ -35,7 +35,8 @@ export function recordFromServer(a: ActivitySummary, path: LatLng[]): RunRecordV
     state: a.result ? 'official' : 'syncing',
     summary: a.result ? officialSummary(a.result) : null,
     path,
-    simulated: false,
+    // DF06 (6ª bateria, CT06): a marca vem do servidor; antes ficava sempre `false` no resumo de outro aparelho.
+    simulated: a.simulated === true,
     mission: a.mission,
     endedAt: a.endedAt,
     error: null,

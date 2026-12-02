@@ -20,6 +20,7 @@ import { initialsOf } from './profile-screen.model';
 import { neon, neonTeam } from '@/theme/neon';
 import { fonts, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
+import { checkedA11y } from '@/components/a11y';
 
 const UNITS: { id: DistanceUnit; label: string }[] = [
   { id: 'km', label: 'Quilômetros (km)' },
@@ -136,6 +137,7 @@ export function EditProfileScreen() {
             Unidade de distância
           </RevealText>
           <Surface>
+            <View accessibilityRole="radiogroup" accessibilityLabel="Unidade de distância">
             {UNITS.map((u) => {
               const on = unit === u.id;
               return (
@@ -145,6 +147,7 @@ export function EditProfileScreen() {
                   hitSlop={0}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: on }}
+                  {...checkedA11y(on, () => setUnit(u.id))}
                   accessibilityLabel={u.label}
                   onPress={() => setUnit(u.id)}
                   style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: space[3] }}>
@@ -155,6 +158,7 @@ export function EditProfileScreen() {
                 </Pressable>
               );
             })}
+            </View>
           </Surface>
         </View>
 

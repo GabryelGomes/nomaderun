@@ -37,6 +37,8 @@ export type RewardToastProps = MomentBaseProps & {
   edgeGlow?: boolean;
   /** Faíscas, raios e confete (padrão: sim). Durante a corrida passe `false`: o GPS vem primeiro. */
   particles?: boolean;
+  /** Com `placement="top"`: distância do topo (padrão 16). Ex.: no Mapa, abaixo do cabeçalho do time. */
+  top?: number;
 };
 
 const LEVEL: Record<RewardToastSize, CelebrationLevel> = { small: 'small', medium: 'medium', epic: 'epic' };
@@ -61,7 +63,7 @@ export function RewardToast(props: RewardToastProps) {
   const exitDelay = (still ? durations.reducedFade : enterMs) + holdMs;
 
   return (
-    <View testID={testID} pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0 }, placement === 'top' ? { top: space[4] } : { top: 0, bottom: 0, justifyContent: 'center' }]}>
+    <View testID={testID} pointerEvents="box-none" style={[{ position: 'absolute', left: 0, right: 0 }, placement === 'top' ? { top: props.top ?? space[4] } : { top: 0, bottom: 0, justifyContent: 'center' }]}>
       {edgeGlow ? <Flash kind="edge" color={color} duration={600} peak={0.9} /> : null}
       <Animated.View
         style={[

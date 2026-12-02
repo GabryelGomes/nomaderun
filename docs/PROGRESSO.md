@@ -91,6 +91,18 @@ Coluna **Depende de**: 📱 aparelho físico · ☁️ conta no Supabase Cloud �
 
 ## Log
 
+### 2026-12-02 — 6ª bateria de testes externos (23 a 26/11): correções
+
+**Lido:** 6 relatórios, a planilha "Defeitos NomadeRun - Semana 6" e a planilha de especificação da pasta "6 Semana". O relatório do grupo de Alexandry é cópia do da 5ª bateria (os 4 defeitos já tinham sido corrigidos e outros grupos confirmaram o mapa de calor); a planilha de especificação testou uma versão antiga (o SOS ainda dizia "enviado"). Confirmado pelos grupos: Android abre no Expo Go (CT11), `tsc` sem erros (CT12), mapa de calor, pausa, milhas, paginação.
+**Feito:**
+- **DF06 / CT06:** `recordFromServer` usa `activities.simulated` (antes fixo em `false`). Grupo Valora: a marca entra na assinatura HMAC só quando é `true` (`canonicalBatch` no app e no servidor), então o lote antigo mantém a assinatura e tirar a marca invalida o lote.
+- **DF14 (acessibilidade web):** `components/a11y.ts` (`checkedA11y`) põe `aria-checked` e aceita Espaço nos rádios e interruptores; grupo de unidade com `radiogroup`; abas da web com `role=tablist` e `aria-selected`.
+- **DF17 (Jest saía com código 1):** `render-helpers` e `crew-feed.test` desmontam o que montaram em cada teste; `first-open-order.test` com 15 s; `adversarial.cjs` abre `/cadastro?origem=times`.
+- **Usabilidade (DEF-001 a 003):** camada Calor com botão fechar, sem empilhar o alerta, território apagado e tocável por baixo, marca de camada ativa no botão; atribuição do mapa web acima do CORRER; status da zona e nome da zona na corrida em 2 linhas; ritmo médio com linha própria; chip da Corrida Segura com 44 pt; "Desempenho" do resumo sem precisar abrir os detalhes; aviso "Missão 1 feita!" abaixo do cabeçalho; faixa escura atrás da frase da capa do time; tela Entrar da demonstração explica que qualquer e-mail abre a conta de exemplo e não mostra mais "Ver demonstração"; cadastro na demonstração cria conta vazia com o nome, o e-mail e o time digitados, também depois de recarregar.
+- **Não alterado:** rodapé fixo do resumo (o conteúdo rola por baixo e tem folga no fim), cortes na simulação CSS de fonte ×1,3 (no aparelho o número encolhe), campo "Cidade natal" (fica em Editar perfil, D-91), alerta de parada em segundo plano e push com o app fechado (dependem do build EAS).
+**Testes:** Jest 1.705 (26 ignorados) com código de saída 0 e sem aviso de teardown · ESLint ok · `tsc` 0 · Deno 112/112 e `deno check` · fluxo web 62/62 · adversarial 53/56 (as 3 restantes são a simulação CSS de fonte) · conferência no navegador: rádios e abas com ARIA, camada Calor, corrida, resumo e cadastro da demonstração.
+**Pendências:** aplicar as migrations `20261123120000` e `20261123120100` e publicar `ingest-points` na nuvem, nesta ordem, antes de distribuir o app; trocar as senhas das contas de demonstração na nuvem.
+
 ### 2026-11-23 — 5ª bateria de testes externos (19/11): correções
 
 **Lido:** 4 relatórios e a planilha da pasta "5 Semana" do Drive (grupos de Alexandry, Paulo e João, Valora, Ricardo/Lucas/David/Maria).

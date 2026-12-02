@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { DEFAULT_SCENARIO, rememberSignedIn, tabScenario } from '../scenario';
+import { DEFAULT_SCENARIO, rememberedAccount, rememberSignedIn, tabScenario, updateRememberedAccount } from '../scenario';
 
 const memory = () => {
   const m = new Map<string, string>();
@@ -33,10 +33,19 @@ describe('roteiro da demonstração sobrevive a recarregar a aba (5ª bateria)',
   it('depois de entrar na primeira abertura, recarregar volta logado (roteiro padrão); os outros roteiros ficam', () => {
     const s = memory();
     tabScenario('?cenario=primeira-abertura', s);
-    rememberSignedIn(s);
+    rememberSignedIn(undefined, s);
     expect(tabScenario('', s)).toBe(DEFAULT_SCENARIO);
     tabScenario('?cenario=moderador', s);
-    rememberSignedIn(s);
+    rememberSignedIn(undefined, s);
     expect(tabScenario('', s)).toBe('moderador');
+  });
+
+  it('cadastro: recarregar abre a conta nova e vazia com o nome, o e-mail e o time escolhidos (DEF-001)', () => {
+    const s = memory();
+    tabScenario('?cenario=primeira-abertura', s);
+    rememberSignedIn({ username: 'tg.teste', email: 'tg@x.com' }, s);
+    updateRememberedAccount({ faction: 'striders' }, s);
+    expect(tabScenario('', s)).toBe('vazio');
+    expect(rememberedAccount(s)).toEqual({ username: 'tg.teste', email: 'tg@x.com', faction: 'striders' });
   });
 });

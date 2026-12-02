@@ -20,6 +20,7 @@ function TabButton({ isFocused, label, icon, testID, ...props }: TabButtonProps)
       accessibilityRole="tab"
       accessibilityLabel={label}
       accessibilityState={{ selected: isFocused }}
+      aria-selected={isFocused}
       style={{ flex: 1, minHeight: WEB_TAB_BAR_HEIGHT - space[2], alignItems: 'center', justifyContent: 'flex-end', gap: 2, paddingBottom: space[1] }}>
       <View style={{ paddingVertical: 4 }}>
         <Icon name={icon} size={24} color={color} />
@@ -38,6 +39,8 @@ export default function AppTabs() {
     <Tabs>
       <TabSlot style={{ flex: 1 }} />
       <TabList
+        accessibilityRole="tablist"
+        aria-label="Seções do app"
         style={{
           flexDirection: 'row',
           alignItems: 'flex-end',

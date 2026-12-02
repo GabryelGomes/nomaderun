@@ -17,6 +17,7 @@ import { useTheme } from '@/theme/use-theme';
 import { PressableScale } from './motion/pressable';
 import { teamCardLabel } from './team-picker';
 import { Text } from './text';
+import { checkedA11y } from './a11y';
 
 export type TeamCoverCardProps = {
   faction: FactionId;
@@ -86,6 +87,7 @@ export function TeamCoverCard({ faction, selected, focused, suggested, confirmin
       testID={id}
       accessibilityRole="radio"
       accessibilityState={{ checked: selected, disabled: locked }}
+      {...checkedA11y(selected, locked ? undefined : press)}
       disabled={locked}
       accessibilityLabel={`${teamCardLabel(faction)}${suggested ? ' Combina com você, pelo quiz.' : ''}${badgeLabel ? ` ${badgeLabel}` : ''}`}
       onPress={press}

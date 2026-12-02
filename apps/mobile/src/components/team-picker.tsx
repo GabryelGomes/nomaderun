@@ -11,6 +11,7 @@ import { PressableScale } from './motion/pressable';
 import { TeamBadge, TeamShapeGlyph } from './team-badge';
 import { TEAM_STORY } from './team-identity';
 import { Text } from './text';
+import { checkedA11y } from './a11y';
 
 export type TeamPickerCardProps = {
   faction: FactionId;
@@ -43,6 +44,7 @@ export function TeamPickerCard({ faction, selected, onSelect, onLeader, art, wid
       testID={id}
       accessibilityRole="radio"
       accessibilityState={{ checked: selected }}
+      {...checkedA11y(selected, () => onSelect(faction))}
       accessibilityLabel={teamCardLabel(faction)}
       onPress={() => onSelect(faction)}
       hitSlop={0}

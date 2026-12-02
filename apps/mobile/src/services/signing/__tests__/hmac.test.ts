@@ -72,6 +72,15 @@ describe('vetor de teste do contrato (D-04)', () => {
     expect(canonicalBatch(body)).toBe(server.canonicalBatch(body));
   });
 
+  it('DF06: a marca de simulação entra na assinatura só quando é true (igual ao servidor)', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const server = require('../../../../../../supabase/functions/_shared/hmac.ts') as { canonicalBatch: typeof canonicalBatch };
+    expect(signBatch(VECTOR.secret, { ...VECTOR.body, simulated: false })).toBe(VECTOR.signature);
+    const marked = { ...VECTOR.body, simulated: true };
+    expect(signBatch(VECTOR.secret, marked)).not.toBe(VECTOR.signature);
+    expect(canonicalBatch(marked)).toBe(server.canonicalBatch(marked));
+  });
+
   it('qualquer mudança no lote muda a assinatura', () => {
     const changed = { ...VECTOR.body, points: [{ ...VECTOR.body.points[0], steps: 4 }, VECTOR.body.points[1]] };
     expect(signBatch(VECTOR.secret, changed)).not.toBe(VECTOR.signature);

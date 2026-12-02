@@ -237,7 +237,7 @@ export function ZoneSheet() {
           </RevealText>
           <FadeUp delay={120} style={{ flexDirection: 'row', alignItems: 'center', gap: space[1] }}>
             <TeamBadge faction={zone.owner} size={16} attack={view.attackEndsAt !== null} />
-            <Text variant="small" muted numberOfLines={1} testID="zona-dono">
+            <Text variant="small" muted numberOfLines={2} style={{ flexShrink: 1 }} testID="zona-dono">
               {view.ownerLine}
             </Text>
           </FadeUp>

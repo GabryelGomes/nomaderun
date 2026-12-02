@@ -14,6 +14,7 @@ import { DEMO_GAME_V2_RPC_HANDLERS } from './game-v2';
 import { DEMO_SOCIAL_RPC_HANDLERS } from './social';
 import { ENGAGEMENT_RPC_HANDLERS } from './engagement';
 import { DEMO_HEAT_RPC_HANDLERS } from './heat';
+import { updateRememberedAccount } from './scenario';
 import { DEMO_TELEMETRY_RPC_HANDLERS } from './telemetry';
 
 type RpcHandler = (db: DemoDb, userId: string | null, args: Row) => unknown;
@@ -48,6 +49,7 @@ export const DEMO_RPC_HANDLERS: Record<string, RpcHandler> = {
     const f = args.p_faction;
     if (typeof f !== 'string' || !(FACTION_IDS as readonly string[]).includes(f)) throw raise('INVALID_FACTION: facção inválida');
     const season = seasonId(db);
+    updateRememberedAccount({ faction: f });
     if (!me.faction) me.faction = f;
     else if (me.faction === f) {
       // nada muda

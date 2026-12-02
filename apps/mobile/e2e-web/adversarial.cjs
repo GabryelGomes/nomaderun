@@ -150,7 +150,7 @@ const growText = (page, k = 1.3) =>
         await page.waitForTimeout(1500);
         const deep = await screens(page);
         check(!deep.includes('tela-perfil'), `voltar no meio da cerimônia (${midCeremony.join(',')}) e pular para /perfil sem conta → ${deep.join(',')}`, deep);
-        await page.goto(`${BASE}/cadastro?cenario=primeira-abertura`);
+        await page.goto(`${BASE}/cadastro?cenario=primeira-abertura&origem=times`);
         await page.waitForTimeout(1500);
         const cad = await page.locator('[data-testid="tela-cadastro"]').innerText().catch(() => '');
         check(/Night\s+Owls/.test(cad), 'o time escolhido (Night Owls) sobrevive a recarregar a página até o cadastro', cad.slice(0, 120));

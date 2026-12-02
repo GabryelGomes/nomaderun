@@ -67,6 +67,7 @@ export function ingestPoints(db: DemoDb, userId: string, body: Row): { accepted:
     fromSeq,
     toSeq,
     points: points.map((p) => ({ seq: Number(p.seq), lat: Number(p.lat), lng: Number(p.lng), t: Number(p.t), accuracy: p.accuracy as number | null, speed: p.speed as number | null, altitude: p.altitude as number | null, mocked: p.mocked as boolean | null, steps: p.steps as number | null })),
+    simulated: body.simulated === true,
   };
   // A demonstração confere a assinatura HMAC de verdade: o sync assinado do app roda inteiro.
   if (signBatch(device.secret, batch) !== body.signature) throw new DemoHttpError(401, 'INVALID_SIGNATURE', 'Assinatura do lote inválida.');

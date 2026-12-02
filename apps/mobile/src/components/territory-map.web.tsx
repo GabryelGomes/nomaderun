@@ -44,7 +44,7 @@ const polygon = (rings: LatLng[][], properties: Record<string, unknown>): GeoJSO
 const collection = (features: GeoJSON.Feature[]): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features });
 
 /** The same layers as the native map, as GeoJSON sources (zones and static overlays; the route and points are separate). */
-function sources(props: Pick<TerritoryMapProps, 'zones' | 'myFaction' | 'onlyMine' | 'explored' | 'circles' | 'invalidPaths' | 'heat'>) {
+function sources(props: Pick<TerritoryMapProps, 'zones' | 'myFaction' | 'onlyMine' | 'explored' | 'circles' | 'invalidPaths' | 'heat' | 'dimTerritory'>) {
   const l = mapLayers(props);
   return {
     // Mesmo desenho do nativo: 3 anéis suaves por zona quente, nunca o hexágono (RF-013).
@@ -53,7 +53,7 @@ function sources(props: Pick<TerritoryMapProps, 'zones' | 'myFaction' | 'onlyMin
         HEAT_RINGS.map(([radius, opacity]) => polygon([circleRing(h.center, radius, 32)], { color: heatColor(h.weight), opacity: opacity * h.weight })),
       ),
     ),
-    regions: collection(l.regions.map((r) => polygon(r.rings, { color: r.color, opacity: r.opacity }))),
+    regions: collection(l.regions.map((r) => polygon(r.rings, { color: r.color, opacity: r.opacity, edge: r.edge }))),
     contested: collection(l.contested.map((c) => polygon([c.ring], { color: c.color }))),
     blocked: collection(l.blocked.map((rings) => polygon(rings, {}))),
     explored: collection(l.explored.map((rings) => polygon(rings, {}))),
@@ -106,8 +106,8 @@ export default function TerritoryMap(props: TerritoryMapProps) {
         map.addLayer({ id: 'blocked-fill', type: 'fill', source: 'blocked', paint: { 'fill-color': palette.ink2, 'fill-opacity': 0.18 } });
         map.addLayer({ id: 'blocked-edge', type: 'line', source: 'blocked', paint: { 'line-color': palette.ink3, 'line-width': 1, 'line-dasharray': [2, 2] } });
         map.addLayer({ id: 'region-fill', type: 'fill', source: 'regions', paint: { 'fill-color': ['get', 'color'], 'fill-opacity': ['get', 'opacity'] } });
-        map.addLayer({ id: 'region-halo', type: 'line', source: 'regions', layout: { 'line-join': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-opacity': 0.9, 'line-width': 4.5 } });
-        map.addLayer({ id: 'region-edge', type: 'line', source: 'regions', layout: { 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 2 } });
+        map.addLayer({ id: 'region-halo', type: 'line', source: 'regions', layout: { 'line-join': 'round' }, paint: { 'line-color': '#FFFFFF', 'line-opacity': ['*', 0.9, ['get', 'edge']], 'line-width': 4.5 } });
+        map.addLayer({ id: 'region-edge', type: 'line', source: 'regions', layout: { 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-opacity': ['get', 'edge'], 'line-width': 2 } });
         map.addLayer({ id: 'contested-fill', type: 'fill', source: 'contested', paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.16 } });
         map.addLayer({
           id: 'contested-edge',
@@ -167,12 +167,19 @@ export default function TerritoryMap(props: TerritoryMapProps) {
   }, [night]);
 
   // Regiões: só quando as zonas (ou a camada) mudam, nunca a cada ponto de GPS (a suavização é a parte cara).
-  const { zones, myFaction, onlyMine, explored, heat, circles, invalidPaths, path, pathVersion, pathColor = palette.orange, chests, user, followUser } = props;
+  const { zones, myFaction, onlyMine, explored, heat, dimTerritory, controlsBottom, circles, invalidPaths, path, pathVersion, pathColor = palette.orange, chests, user, followUser } = props;
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
-    for (const [id, fc] of Object.entries(sources({ zones, myFaction, onlyMine, explored, heat, circles, invalidPaths }))) (map.getSource(id) as GeoJSONSource | undefined)?.setData(fc);
-  }, [ready, zones, myFaction, onlyMine, explored, heat, circles, invalidPaths]);
+    for (const [id, fc] of Object.entries(sources({ zones, myFaction, onlyMine, explored, heat, dimTerritory, circles, invalidPaths }))) (map.getSource(id) as GeoJSONSource | undefined)?.setData(fc);
+  }, [ready, zones, myFaction, onlyMine, explored, heat, dimTerritory, circles, invalidPaths]);
+
+  // Atribuição do mapa acima do CORRER e da barra de abas (6ª bateria: o "ⓘ" ficava atrás do botão).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || controlsBottom === undefined) return;
+    for (const el of map.getContainer().querySelectorAll<HTMLElement>('.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left')) el.style.bottom = `${controlsBottom}px`;
+  }, [ready, controlsBottom]);
 
   // Rastro: `path` pode ser o mesmo vetor crescendo (appendPoint, E-12); a versão diz quando redesenhar.
   const routeVersion = pathVersion ?? path?.length ?? 0;

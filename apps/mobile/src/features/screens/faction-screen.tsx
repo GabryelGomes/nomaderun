@@ -21,6 +21,7 @@ import { useSession } from '@/store/session-store';
 import { neon, neonTeam } from '@/theme/neon';
 import { factions, radius, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
+import { checkedA11y } from '@/components/a11y';
 
 /**
  * RF-003: trocar de facção depois do onboarding. O servidor (`choose_faction`) permite uma troca por
@@ -120,6 +121,7 @@ export function FactionScreen() {
                   testID={`faccao-opcao-${f}`}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: on }}
+                  {...checkedA11y(on)}
                   accessibilityLabel={`${factions[f].name}. ${TEAM_BIO[f].motto}. ${TEAM_BIO[f].bio[0]}${boost?.needsBoost === f ? ` ${boostLabel(boost.isDemo).a11y}` : ''}`}
                   hitSlop={0}
                   onPress={() => {

@@ -10,6 +10,7 @@ import { Text } from '@/components/text';
 import { fonts, palette, radius, space } from '@/theme/tokens';
 import { neon } from '@/theme/neon';
 import { useTheme } from '@/theme/use-theme';
+import { checkedA11y } from '@/components/a11y';
 
 /**
  * Peças das telas de conta, copiadas do padrão do onboarding (D-15): mesmo campo de texto
@@ -201,6 +202,7 @@ export function CheckRow({
           testID={testID}
           accessibilityRole="checkbox"
           accessibilityState={{ checked }}
+          {...checkedA11y(checked, () => onChange(!checked))}
           accessibilityLabel={label}
           onPress={() => onChange(!checked)}
           hitSlop={0}

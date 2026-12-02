@@ -45,6 +45,7 @@ import { cssEasings, durations } from '@/theme/motion';
 import { factions, floating, palette, radius, space } from '@/theme/tokens';
 import { neon, neonTeam } from '@/theme/neon';
 import { useTheme } from '@/theme/use-theme';
+import { checkedA11y } from '@/components/a11y';
 
 // D-74: 1 linha curta por modo. UX-08: "Modo" (missão é tarefa, modo é jogo) e os ícones da Arena (`ModeIcon`, E4).
 const MODES: { id: MissionId; title: string; body: string; art: ModeIconKind }[] = [
@@ -168,6 +169,7 @@ export function RunScreen() {
                 accessibilityLabel={m.title}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
+                {...checkedA11y(on, () => setMission(m.id))}
                 hitSlop={0}
                 onPress={() => setMission(m.id)}
                 style={{
@@ -231,6 +233,7 @@ export function RunScreen() {
                   accessibilityLabel={`${title}, ${body}`}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: source === key }}
+                  {...checkedA11y(source === key, () => setSource(key))}
                   hitSlop={0}
                   onPress={() => setSource(key)}
                   containerStyle={{ flex: 1 }}
@@ -447,6 +450,7 @@ function ActiveRun({ mode }: { mode: RunMode }) {
             testID="corrida-escolta-alternar"
             accessibilityRole="switch"
             accessibilityState={{ checked: safety.escortOn }}
+            {...checkedA11y(safety.escortOn, safety.toggleEscort)}
             accessibilityLabel={
               safety.escortOn ? 'Corrida Segura ligada: compartilhando ao vivo. Toque para desligar' : 'Corrida Segura desligada. Toque para compartilhar sua localização ao vivo'
             }
@@ -458,7 +462,8 @@ function ActiveRun({ mode }: { mode: RunMode }) {
               gap: 6,
               backgroundColor: colors.surface,
               paddingHorizontal: space[3],
-              height: 32,
+              // 6ª bateria (DEF-003): 32 pt ficava abaixo do alvo mínimo de 44 (RNF-011).
+              minHeight: 44,
               borderRadius: radius.pill,
               boxShadow: floating,
               opacity: safety.escortOn ? 1 : 0.85,
@@ -505,7 +510,8 @@ function ActiveRun({ mode }: { mode: RunMode }) {
             <Metric
               animate={mode === 'gps'}
               testID="corrida-metrica-ritmo"
-              label={`ritmo ${paceLabel(unit)} · médio ${formatPaceIn(s.avgPace, unit)}`}
+              label={`ritmo ${paceLabel(unit)}`}
+              detail={`médio ${formatPaceIn(s.avgPace, unit)}`}
               value={formatPaceIn(s.pace, unit)}
               a11y={`Ritmo atual ${formatPaceIn(s.pace, unit)}, ritmo médio ${formatPaceIn(s.avgPace, unit)}, por ${unit === 'mi' ? 'milha' : 'quilômetro'}`}
             />
@@ -533,7 +539,7 @@ function ActiveRun({ mode }: { mode: RunMode }) {
               <TeamBadge faction={hud.kind === 'searching' ? owner : faction} size={40} attack={!!zone && isUnderAttackAt(zone, now)} />
             )}
             <View style={{ flex: 1, gap: 2 }}>
-              <Text variant="bodyBold" numberOfLines={1}>
+              <Text variant="bodyBold" numberOfLines={2}>
                 {zoneLabel ?? 'Procurando sinal'}
               </Text>
               <Text variant="small" muted numberOfLines={2} accessibilityLiveRegion="polite" testID="corrida-zona-status">
@@ -678,7 +684,7 @@ function ActiveRun({ mode }: { mode: RunMode }) {
 
 const METRIC_PT = 48;
 
-function Metric({ label, value, a11y, testID, animate }: { label: string; value: string; a11y: string; testID: string; animate: boolean }) {
+function Metric({ label, detail, value, a11y, testID, animate }: { label: string; detail?: string; value: string; a11y: string; testID: string; animate: boolean }) {
   return (
     <View style={{ flex: 1, alignItems: 'center' }}>
       {/* RNF-015: métricas com pelo menos 48 pt e algarismos tabulares, sem encolher para caber (QA-12). */}
@@ -686,6 +692,12 @@ function Metric({ label, value, a11y, testID, animate }: { label: string; value:
       <Text variant="caption" muted>
         {label}
       </Text>
+      {/* 6ª bateria (DEF-003): o ritmo médio ficava escondido na legenda; agora tem linha própria, em negrito. */}
+      {detail ? (
+        <Text variant="bodyBold" tabular testID={`${testID}-detalhe`}>
+          {detail}
+        </Text>
+      ) : null}
     </View>
   );
 }

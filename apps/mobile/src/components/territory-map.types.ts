@@ -45,6 +45,10 @@ export type TerritoryMapProps = {
   chests?: Chest[];
   /** Mapa de calor (RF-013): onde mais se correu e onde as zonas mudaram de dono no período. */
   heat?: HeatSpot[];
+  /** Território apagado (35% da opacidade), para o calor aparecer por cima sem esconder as zonas tocáveis. */
+  dimTerritory?: boolean;
+  /** Web: distância (px) do rodapé até os controles do mapa (atribuição), para não ficarem atrás do CORRER. */
+  controlsBottom?: number;
   /** Explored cells (personal map), drawn like a personal heatmap. */
   explored?: string[];
   onZonePress?: (id: string) => void;

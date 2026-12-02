@@ -8,6 +8,7 @@ import { useTheme } from '@/theme/use-theme';
 import { PressableScale } from './motion/pressable';
 import { layout } from './screen';
 import { Text } from './text';
+import { checkedA11y } from './a11y';
 
 /** Espaço em volta da linha de chips para o brilho do selecionado não ser recortado. */
 export const GLOW_ROOM = 14;
@@ -48,6 +49,7 @@ export function Chip({ testID, accessibilityLabel, label, selected, onPress, siz
       accessibilityLabel={accessibilityLabel}
       accessibilityRole={role}
       accessibilityState={role === 'radio' ? { checked: selected } : { selected }}
+      {...(role === 'radio' ? checkedA11y(selected, onPress) : { 'aria-selected': selected })}
       hitSlop={{ top: c.slop, bottom: c.slop, left: 2, right: 2 }}
       onPress={onPress}
       style={{

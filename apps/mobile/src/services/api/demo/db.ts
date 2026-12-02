@@ -148,6 +148,21 @@ export class DemoDb {
     this.seed();
   }
 
+  /**
+   * Conta nova no cadastro da demonstração (6ª bateria, DEF-001): apaga o que é pessoal da conta (corridas, pontos,
+   * neblina, baús, avisos, contatos, crew) e zera o progresso, para o histórico da conta de exemplo não aparecer
+   * numa conta que acabou de ser criada. O mapa e os outros corredores continuam.
+   */
+  clearAccountData(userId: string) {
+    const mine = new Set(this.tables.activities.filter((a) => a.user_id === userId).map((a) => a.id));
+    for (const [name, rows] of Object.entries(this.tables) as [BaseTable, Row[]][]) {
+      if (name === 'profiles') continue;
+      this.tables[name] = rows.filter((r) => r.user_id !== userId && !(r.activity_id !== undefined && mine.has(r.activity_id)));
+    }
+    const p = this.profile(userId);
+    if (p) Object.assign(p, { xp: 0, streak_weeks: 0, freezes_left: 1, trust: 100 });
+  }
+
   now() {
     return this.clock();
   }

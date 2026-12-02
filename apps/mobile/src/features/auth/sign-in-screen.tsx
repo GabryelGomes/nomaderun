@@ -119,6 +119,12 @@ export function SignInScreen() {
             />
           </FadeUp>
           <Button testID="entrar-botao" label={busy ? 'Entrando…' : 'Entrar'} size="lg" wide disabled={busy} onPress={submit} />
+          {/* 6ª bateria (DEF-001): na demonstração não há contas; dizer isso em vez de "aceitar" um e-mail que não existe. */}
+          {demoOn ? (
+            <Text testID="entrar-aviso-demonstracao" variant="small" muted style={{ textAlign: 'center' }}>
+              Demonstração: qualquer e-mail e senha abrem a conta de exemplo. Para uma conta sua, use o app ligado ao servidor.
+            </Text>
+          ) : null}
           <TextLink testID="entrar-esqueci" label="Esqueci minha senha" href="/recuperar-senha" />
         </View>
 
@@ -131,6 +137,8 @@ export function SignInScreen() {
             Ainda não corre com a gente?
           </Text>
           <Button testID="entrar-criar-conta" label="Criar conta" kind="secondary" size="lg" wide onPress={() => router.push('/cadastro')} />
+          {/* Já na demonstração, o botão "Ver demonstração" só repetia o selo do topo (DEF-001). */}
+          {demoOn ? null : (
           <Button
             testID="entrar-ver-demonstracao"
             label={demoBusy ? 'Abrindo…' : 'Ver demonstração'}
@@ -142,6 +150,7 @@ export function SignInScreen() {
             busy={demoBusy}
             onPress={demo}
           />
+          )}
         </View>
       </FormScaffold>
     </ForceScheme>

@@ -78,16 +78,56 @@ export function tabScenario(search?: string | null, storage?: Pick<Storage, 'get
   return isDemoScenario(raw) ? raw : DEFAULT_SCENARIO;
 }
 
-/**
- * Entrou (cadastro ou login) num roteiro que começa sem conta: a aba passa a lembrar o roteiro com conta ('cheio'),
- * para recarregar a página depois do cadastro não voltar à tela de boas-vindas (quem tem conta continua logado).
- */
-export function rememberSignedIn(storage?: Pick<Storage, 'getItem' | 'setItem'> | null): void {
+type TabStore = Pick<Storage, 'getItem' | 'setItem'>;
+const ACCOUNT_KEY = 'nomade-demo-conta';
+
+function tabStore(storage?: TabStore | null): TabStore | null {
   try {
-    const store = storage === undefined ? (typeof window !== 'undefined' ? window.sessionStorage : null) : storage;
-    if (store?.getItem(SCENARIO_KEY) === 'primeira-abertura') store.setItem(SCENARIO_KEY, DEFAULT_SCENARIO);
+    return storage === undefined ? (typeof window !== 'undefined' ? window.sessionStorage : null) : storage;
+  } catch {
+    return null;
+  }
+}
+
+/** Conta criada no cadastro da demonstração (só nesta aba): nome, e-mail e o time escolhido. */
+export type DemoAccount = { username?: string; email?: string; faction?: string };
+
+/**
+ * Entrou num roteiro que começa sem conta: a aba lembra um roteiro com conta, para recarregar a página não voltar à
+ * tela de boas-vindas. Cadastro → conta nova e vazia ('vazio') com os dados digitados; login → conta de exemplo
+ * ('cheio'). 6ª bateria (DEF-001): antes, recarregar depois do cadastro abria a conta "voce.demo" com o histórico dela.
+ */
+export function rememberSignedIn(account?: DemoAccount, storage?: TabStore | null): void {
+  const store = tabStore(storage);
+  try {
+    if (account) {
+      store?.setItem(SCENARIO_KEY, 'vazio');
+      store?.setItem(ACCOUNT_KEY, JSON.stringify(account));
+    } else if (store?.getItem(SCENARIO_KEY) === 'primeira-abertura') store.setItem(SCENARIO_KEY, DEFAULT_SCENARIO);
   } catch {
     // sem armazenamento: nada a lembrar
+  }
+}
+
+/** Atualiza a conta lembrada (ex.: o time escolhido depois do cadastro). Sem conta lembrada, não faz nada. */
+export function updateRememberedAccount(patch: DemoAccount, storage?: TabStore | null): void {
+  const store = tabStore(storage);
+  const cur = rememberedAccount(store);
+  if (!cur) return;
+  try {
+    store?.setItem(ACCOUNT_KEY, JSON.stringify({ ...cur, ...patch }));
+  } catch {
+    // sem armazenamento
+  }
+}
+
+export function rememberedAccount(storage?: TabStore | null): DemoAccount | null {
+  try {
+    const raw = tabStore(storage)?.getItem(ACCOUNT_KEY);
+    const v = raw ? (JSON.parse(raw) as unknown) : null;
+    return v && typeof v === 'object' ? (v as DemoAccount) : null;
+  } catch {
+    return null;
   }
 }
 

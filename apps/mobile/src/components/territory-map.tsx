@@ -50,6 +50,7 @@ export default function TerritoryMap(props: TerritoryMapProps) {
     onlyMine,
     explored,
     heat,
+    dimTerritory,
     user,
     path,
     pathVersion,
@@ -66,7 +67,7 @@ export default function TerritoryMap(props: TerritoryMapProps) {
     style,
   } = props;
   // As regiões (suavização das zonas) só são refeitas quando as zonas mudam, nunca a cada ponto de GPS.
-  const layers = useMemo(() => mapLayers({ zones, myFaction, onlyMine, explored }), [zones, myFaction, onlyMine, explored]);
+  const layers = useMemo(() => mapLayers({ zones, myFaction, onlyMine, explored, dimTerritory }), [zones, myFaction, onlyMine, explored, dimTerritory]);
   const routeVersion = pathVersion ?? path?.length ?? 0;
   // `path` pode ser o mesmo vetor crescendo (appendPoint): a versão é que diz quando refazer as coordenadas.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -133,11 +134,11 @@ export default function TerritoryMap(props: TerritoryMapProps) {
         ))}
         {layers.regions.map((r) => {
           const [outline, ...holes] = r.rings;
-          return <Polygon key={`halo-${r.key}`} coordinates={toCoords(outline)} holes={holes.map(toCoords)} fillColor="transparent" strokeColor="rgba(255,255,255,0.9)" strokeWidth={4.5} />;
+          return <Polygon key={`halo-${r.key}`} coordinates={toCoords(outline)} holes={holes.map(toCoords)} fillColor="transparent" strokeColor={`rgba(255,255,255,${0.9 * r.edge})`} strokeWidth={4.5} />;
         })}
         {layers.regions.map((r) => {
           const [outline, ...holes] = r.rings;
-          return <Polygon key={r.key} coordinates={toCoords(outline)} holes={holes.map(toCoords)} fillColor={alpha(r.color, r.opacity)} strokeColor={r.color} strokeWidth={2} />;
+          return <Polygon key={r.key} coordinates={toCoords(outline)} holes={holes.map(toCoords)} fillColor={alpha(r.color, r.opacity)} strokeColor={alpha(r.color, r.edge)} strokeWidth={2} />;
         })}
         {layers.contested.map((c) => (
           <Polygon key={`atk-${c.id}`} coordinates={toCoords(c.ring)} fillColor={alpha(c.color, 0.16)} strokeColor={c.color} strokeWidth={3} lineDashPattern={[8, 6]} />

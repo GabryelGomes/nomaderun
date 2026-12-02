@@ -7,7 +7,7 @@ import { DEMO_EMAIL, DEMO_USER_ID } from '@/demo/world';
 
 import { AppError } from '../errors';
 import type { DemoDb, Row } from './db';
-import { rememberSignedIn } from './scenario';
+import { rememberSignedIn, type DemoAccount } from './scenario';
 
 export const DEMO_UNAVAILABLE = 'Indisponível na demonstração.';
 
@@ -31,7 +31,9 @@ export class DemoAuth {
   constructor(
     private readonly db: DemoDb,
     signedIn: boolean,
+    email?: string,
   ) {
+    if (email) this.email = email;
     this.session = signedIn ? this.build(db.world.me.id) : null;
   }
 
@@ -59,9 +61,9 @@ export class DemoAuth {
     });
   }
 
-  private signInAs(userId: string, event = 'SIGNED_IN') {
+  private signInAs(userId: string, event = 'SIGNED_IN', account?: DemoAccount) {
     this.session = this.build(userId);
-    rememberSignedIn();
+    rememberSignedIn(account);
     this.emit(event);
     return { data: { session: this.session, user: this.session.user }, error: null };
   }
@@ -92,13 +94,14 @@ export class DemoAuth {
     const email = args.email.trim();
     if (email) this.email = email;
     if (me) {
+      this.db.clearAccountData(DEMO_USER_ID);
       me.faction = null;
       me.faction_changed_season = null;
       if (typeof meta.username === 'string' && meta.username.trim()) me.username = meta.username.trim();
       if (typeof meta.city === 'string' && meta.city.trim()) me.city = meta.city.trim();
       if (typeof meta.birthdate === 'string') me.birthdate = meta.birthdate;
     }
-    return this.signInAs(DEMO_USER_ID);
+    return this.signInAs(DEMO_USER_ID, 'SIGNED_IN', { username: typeof me?.username === 'string' ? me.username : undefined, email: this.email });
   };
 
   signOut = async (_opts?: { scope?: 'global' | 'local' | 'others' }) => {

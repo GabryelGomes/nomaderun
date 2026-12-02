@@ -47,7 +47,7 @@ export function useWelcomeDone(open: boolean, complete: boolean): { show: boolea
 }
 
 /** O aviso da conclusão (médio, desce do topo e sai sozinho). A E5 pode trocar a coreografia na onda C. */
-export function WelcomeDoneToast({ team, onDone }: { team: FactionId; onDone: () => void }) {
+export function WelcomeDoneToast({ team, onDone, top }: { team: FactionId; onDone: () => void; top?: number }) {
   return (
     <RewardToast
       testID="mapa-missao-feita"
@@ -57,6 +57,7 @@ export function WelcomeDoneToast({ team, onDone }: { team: FactionId; onDone: ()
       title="Missão 1 feita!"
       subtitle="Sua 1ª zona já é do time"
       onDone={onDone}
+      top={top}
     />
   );
 }

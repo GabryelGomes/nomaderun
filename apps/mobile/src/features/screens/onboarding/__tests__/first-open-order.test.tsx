@@ -7,6 +7,9 @@
  */
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
+// Com a transformação das animações, alguns casos passam de 5 s em máquinas mais lentas (Windows, 6ª bateria).
+jest.setTimeout(15_000);
+
 /* eslint-disable @typescript-eslint/no-require-imports -- fábricas do jest.mock só podem usar require */
 jest.mock('react-native-reanimated', () => require('@/components/motion/__tests__/render-mocks').reanimated);
 jest.mock('react-native-worklets', () => require('@/components/motion/__tests__/render-mocks').worklets);

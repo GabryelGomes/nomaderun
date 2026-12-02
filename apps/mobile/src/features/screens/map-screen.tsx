@@ -39,7 +39,7 @@ import { zoneDisplayName } from '@/features/format';
 import { CounterBadge } from './game-motion';
 import { mapControlsTop } from './game-motion-math';
 import { HeatPanel, useZoneHeat } from './map-heat';
-import { LayerChips, type Layer } from './map-layer-chips';
+import { LAYERS, LayerChips, type Layer } from './map-layer-chips';
 import { recapAlert } from './recap-alert';
 import { changesSinceYesterday, changesText, expiredAttackKey, mapAlerts, pickMapMission, todayChips, welcomeMission, zonesUnderAttack, type MapToday } from './map-screen.model';
 
@@ -141,6 +141,7 @@ export function MapScreen({ today }: MapScreenProps = {}) {
   const [layer, setLayer] = useState<Layer>('todos');
   const [layersOpen, setLayersOpen] = useState(false);
   const [heatPeriod, setHeatPeriod] = useState<HeatPeriod>('7d');
+  const [bottomStack, setBottomStack] = useState(0);
   const [dismissed, setDismissed] = useState<readonly string[]>([]);
   const [bounds, setBounds] = useState<MapBounds>(INITIAL_BOUNDS);
   const requestBbox = useLiveZones();
@@ -248,8 +249,10 @@ export function MapScreen({ today }: MapScreenProps = {}) {
   return (
     <View testID="tela-mapa" style={{ flex: 1, backgroundColor: colors.background }}>
       <TerritoryMap
-        zones={layer === 'explorado' || layer === 'calor' ? [] : mapZones}
+        zones={layer === 'explorado' ? [] : mapZones}
         heat={layer === 'calor' ? heat.spots : undefined}
+        dimTerritory={layer === 'calor'}
+        controlsBottom={bottomStack + tabBarClearance(insets.bottom) + space[2]}
         myFaction={faction}
         onlyMine={layer === 'meu-time'}
         explored={explored}
@@ -355,7 +358,22 @@ export function MapScreen({ today }: MapScreenProps = {}) {
           <IconButton testID="mapa-notificacoes" icon="bell" label={unread > 0 ? `Notificações, ${unread} não lidas` : 'Notificações'} onPress={() => router.push('/notificacoes')} />
           <CounterBadge unread={unread} color={colors.action} textColor={colors.onAction} />
         </View>
-        <IconButton testID="mapa-camada" icon="layers" label={layersOpen ? 'Fechar camadas do mapa' : 'Camadas do mapa'} onPress={() => setLayersOpen((o) => !o)} />
+        <View>
+          <IconButton
+            testID="mapa-camada"
+            icon="layers"
+            label={layersOpen ? 'Fechar camadas do mapa' : `Camadas do mapa. Agora: ${LAYERS.find(([k]) => k === layer)?.[1] ?? 'Todos os times'}`}
+            onPress={() => setLayersOpen((o) => !o)}
+          />
+          {/* 6ª bateria (DEF-002): sem nada no botão, não dava para saber que outra camada estava ligada. */}
+          {layer !== 'todos' ? (
+            <View
+              testID="mapa-camada-ativa"
+              pointerEvents="none"
+              style={{ position: 'absolute', top: -2, right: -2, width: 14, height: 14, borderRadius: 7, backgroundColor: colors.action, borderWidth: 2, borderColor: colors.surface }}
+            />
+          ) : null}
+        </View>
         {layersOpen ? (
           <FadeUp distance={8} duration={200}>
             <LayerChips
@@ -369,16 +387,19 @@ export function MapScreen({ today }: MapScreenProps = {}) {
         ) : null}
       </View>
 
-      {welcomeDone.show ? <WelcomeDoneToast team={faction} onDone={welcomeDone.dismiss} /> : null}
+      {/* 6ª bateria (DEF-001): o aviso descia por cima do cabeçalho do time; agora aparece logo abaixo dele. */}
+      {welcomeDone.show ? <WelcomeDoneToast team={faction} onDone={welcomeDone.dismiss} top={controlsTop} /> : null}
 
       {/* Zona do polegar, acima da barra de abas flutuante do iOS: 1 alerta (ou a missão) e o CORRER. */}
-      <View style={{ position: 'absolute', left: space[4], right: space[4], bottom: tabBarClearance(insets.bottom), gap: space[3] }}>
+      <View
+        onLayout={(e) => setBottomStack(Math.round(e.nativeEvent.layout.height))}
+        style={{ position: 'absolute', left: space[4], right: space[4], bottom: tabBarClearance(insets.bottom), gap: space[3] }}>
+        {/* Com o calor ligado, o painel dele ocupa o lugar do alerta: só 1 cartão acima do CORRER (DEF-002). */}
         {layer === 'calor' ? (
           <FadeUp distance={12} duration={300}>
-            <HeatPanel period={heatPeriod} onPeriod={setHeatPeriod} status={heat.status} />
+            <HeatPanel period={heatPeriod} onPeriod={setHeatPeriod} status={heat.status} onClose={() => setLayer('todos')} />
           </FadeUp>
-        ) : null}
-        {(top?.kind === 'mission' || top?.kind === 'welcome') && mission ? (
+        ) : (top?.kind === 'mission' || top?.kind === 'welcome') && mission ? (
           <FadeUp key={top.id} distance={24} duration={600} curve="reveal" delay={200}>
             <MissionCoachCard
               testID="mapa-missao"

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
+import { IconButton } from '@/components/button';
 import { Chip } from '@/components/chip-row';
 import { Surface } from '@/components/surface';
 import { Text } from '@/components/text';
@@ -54,14 +55,18 @@ const STATUS_TEXT: Record<HeatState['status'], string> = {
 };
 
 /** Cartão da camada Calor: escolha do período e legenda curta. */
-export function HeatPanel({ period, onPeriod, status }: { period: HeatPeriod; onPeriod: (p: HeatPeriod) => void; status: HeatState['status'] }) {
+export function HeatPanel({ period, onPeriod, status, onClose }: { period: HeatPeriod; onPeriod: (p: HeatPeriod) => void; status: HeatState['status']; onClose: () => void }) {
   return (
     <Surface>
       <View testID="mapa-calor" style={{ gap: space[2] }}>
-        <View accessibilityRole="radiogroup" accessibilityLabel="Período do mapa de calor" style={{ flexDirection: 'row', gap: space[2], flexWrap: 'wrap' }}>
-          {HEAT_PERIODS.map(([key, label, spoken]) => (
-            <Chip key={key} testID={`mapa-calor-${key}`} accessibilityLabel={spoken} label={label} selected={period === key} onPress={() => onPeriod(key)} />
-          ))}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[2] }}>
+          <View accessibilityRole="radiogroup" accessibilityLabel="Período do mapa de calor" style={{ flex: 1, flexDirection: 'row', gap: space[2], flexWrap: 'wrap' }}>
+            {HEAT_PERIODS.map(([key, label, spoken]) => (
+              <Chip key={key} testID={`mapa-calor-${key}`} accessibilityLabel={spoken} label={label} selected={period === key} onPress={() => onPeriod(key)} />
+            ))}
+          </View>
+          {/* 6ª bateria (DEF-002): o painel não tinha como fechar; fechar volta à camada "Todos os times". */}
+          <IconButton testID="mapa-calor-fechar" icon="close" label="Fechar o mapa de calor" onPress={onClose} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[2] }}>
           <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: 'row', gap: 3 }}>

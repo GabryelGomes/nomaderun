@@ -409,6 +409,18 @@ export function SummaryScreen({ rewards, moments, plan, renderShare, xp }: Summa
         {/* D-94: "Quando você corre de novo?" (E7). */}
         {done && plan ? plan : null}
 
+        {/* 6ª bateria (DEF-003): parciais, gráfico de ritmo e recordes (RF-006) aparecem sem precisar abrir os detalhes. */}
+        {r.stats ? (
+          <RunStatsView
+            stats={r.stats}
+            unit={unit}
+            bests={personalBests(
+              r.stats,
+              localRuns.filter((lr) => lr.id !== id && lr.startedAt < (localRuns.find((x) => x.id === id)?.startedAt ?? Infinity)).map((lr) => lr.summary?.stats),
+            )}
+          />
+        ) : null}
+
         <Button testID="resumo-detalhes" label={details ? 'Esconder detalhes' : 'Ver detalhes'} kind="ghost" icon="route" onPress={() => setDetails((d) => !d)} />
 
         {details ? (
@@ -460,16 +472,6 @@ export function SummaryScreen({ rewards, moments, plan, renderShare, xp }: Summa
                 </Text>
               ) : null}
             </Surface>
-            {r.stats ? (
-              <RunStatsView
-                stats={r.stats}
-                unit={unit}
-                bests={personalBests(
-                  r.stats,
-                  localRuns.filter((lr) => lr.id !== id && lr.startedAt < (localRuns.find((x) => x.id === id)?.startedAt ?? Infinity)).map((lr) => lr.summary?.stats),
-                )}
-              />
-            ) : null}
             {reasons.length > 0 || r.review ? (
               <Surface style={{ borderWidth: 1, borderColor: colors.line }}>
                 <View testID="resumo-trechos-invalidos" style={{ gap: space[2] }}>

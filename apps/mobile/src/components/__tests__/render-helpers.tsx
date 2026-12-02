@@ -3,10 +3,27 @@
  * `jest-expo` (nenhuma biblioteca nova). Cada arquivo de teste ainda precisa dos `jest.mock` do Reanimated e do
  * Worklets no topo (o Jest só iça `jest.mock` do próprio arquivo); copie o bloco de `components-base.test.tsx`.
  */
+import { afterEach } from '@jest/globals';
 import type { ReactElement } from 'react';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+/**
+ * Tudo o que `render` montou é desmontado ao fim de cada teste: sem isso, timers das telas (ex.: os 6 s da
+ * "cidade dividida") disparavam depois do fim do arquivo e o Jest saía com código 1 (6ª bateria, DF17).
+ */
+const mounted = new Set<ReactTestRenderer>();
+afterEach(() => {
+  for (const r of mounted) {
+    try {
+      act(() => r.unmount());
+    } catch {
+      // já desmontado pelo próprio teste
+    }
+  }
+  mounted.clear();
+});
 
 export type Rendered = {
   renderer: ReactTestRenderer;
@@ -34,6 +51,7 @@ export function render(element: ReactElement): Rendered {
   act(() => {
     renderer = create(element);
   });
+  mounted.add(renderer);
   const all = (id: string) => renderer.root.findAll((n) => n.props.testID === id);
   const host = (id: string) => {
     const found = all(id).filter((n) => typeof n.type === 'string');

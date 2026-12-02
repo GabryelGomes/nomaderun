@@ -25,6 +25,12 @@ export type SignedBatch = {
   fromSeq: number;
   toSeq: number;
   points: SignedPoint[];
+  /**
+   * Corrida do modo Simulação (DF06). Entra na assinatura só quando é `true`: o lote de quem nunca manda o campo
+   * continua com a mesma assinatura de antes, e tirar a marca de um lote assinado com ela invalida a assinatura
+   * (6ª bateria, grupo Valora).
+   */
+  simulated?: boolean;
 };
 
 const orNull = <T>(v: T | undefined | null): T | null => (v === undefined ? null : v);
@@ -46,6 +52,7 @@ export function canonicalBatch(b: SignedBatch): string {
       mocked: orNull(p.mocked),
       steps: orNull(p.steps),
     })),
+    ...(b.simulated === true ? { simulated: true } : {}),
   });
 }
 
