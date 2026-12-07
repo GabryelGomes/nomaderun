@@ -1,4 +1,4 @@
-# Conteúdo do artigo (4ª versão), na estrutura do guia da professora (modelo SBC).
+# Conteúdo do artigo (5ª versão), na estrutura do guia da professora (modelo SBC).
 # Cada bloco é (tipo, ...). `montar_docx.py` escreve estes blocos dentro do template oficial da SBC.
 
 TITULO = "NOMADE RUN: Um Aplicativo Móvel de Corrida com Disputa de Território sobre o Mapa Real da Cidade"
@@ -232,6 +232,8 @@ tab("Tabela 3. Métricas de Qualidade e Significado de Cada Resultado", [
     ["Testes do banco de dados", "979/979", "Permissões e regras do banco atendidas"],
     ["Testes das funções do servidor", "112 aprovados", "Nenhuma falha (1 ignorado, sem rede)"],
     ["Fluxo completo no navegador", "62/62", "Todas as etapas do roteiro concluídas"],
+    ["Auditoria das telas no navegador", "67/67", "Sem erro; 508/508 controles com rótulo"],
+    ["Testes adversariais no navegador", "53/56", "As 3 falhas: texto ampliado na web"],
     ["Consulta de zonas (2.000 zonas)", "35 ms", "Percentil 95; meta de 150 ms"],
     ["Contraste de cores", "64/65", "Pares acima do mínimo; 1 sem uso"],
 ], [5.6, 3.0, 6.4])
@@ -271,9 +273,8 @@ p("Como trabalhos futuros, propõem-se: aplicar o questionário de usabilidade; 
 # Agradecimentos, antes das referências (apontamento da avaliação), com a declaração do uso de IA.
 h1("Agradecimentos")
 p("Os autores agradecem às equipes da disciplina de Teste de Software, que testaram o aplicativo e relataram os "
-  "defeitos. Declara-se o uso de ferramentas de inteligência artificial generativa na programação, em papéis como os "
-  "de uma equipe (arquitetura, servidor, interface, qualidade e documentação), e na revisão do texto; as decisões e "
-  "os resultados foram definidos e conferidos pelos autores, e o código gerado passou pelas mesmas verificações.")
+  "defeitos. Declara-se o uso de ferramentas de inteligência artificial generativa como apoio à programação e à "
+  "revisão do texto, sob supervisão dos autores, que definiram, conferiram e validaram as decisões e os resultados.")
 
 REFERENCIAS = [
     "Althoff, T., White, R. W. e Horvitz, E. (2016). Influence of Pokémon Go on physical activity: study and implications. Journal of Medical Internet Research, 18(12):e315.",
