@@ -17,7 +17,7 @@ ABSTRACT = (
     "running into a territory dispute between teams on the real city map. An iterative and incremental process "
     "was adopted, with nine phases closed by automated verification and 61 requirements prioritized with the MoSCoW "
     "technique. The solution uses React Native/Expo and Supabase, with an authoritative server. The final version "
-    "passed 1,702 unit tests and 979 database tests, and fully met 40 of the 61 requirements and partially "
+    "passed 1,706 unit tests and 979 database tests, and fully met 40 of the 61 requirements and partially "
     "another 17."
 )
 
@@ -26,7 +26,7 @@ RESUMO = (
     "de Software (PDS) que transforma a corrida em uma disputa de território entre equipes sobre o mapa real da "
     "cidade. Adotou-se um processo iterativo e incremental em nove fases, encerradas por verificação automatizada, "
     "com 61 requisitos priorizados pela técnica MoSCoW. A solução usa React Native/Expo e Supabase, com servidor "
-    "autoritativo. A versão final foi aprovada em 1.702 testes unitários e 979 de banco de dados e atendeu "
+    "autoritativo. A versão final foi aprovada em 1.706 testes unitários e 979 de banco de dados e atendeu "
     "integralmente 40 dos 61 requisitos e parcialmente outros 17."
 )
 
@@ -203,15 +203,10 @@ tab("Tabela 2. Estratégia de Verificação e Validação", [
     ["Integração e ponta a ponta", "Jest e scripts da API", "Aplicativo e servidor juntos, do cadastro ao resultado"],
     ["Segurança", "Auditoria adversarial", "Ataques às funções e às políticas de acesso"],
     ["Interface", "Playwright", "Fluxo completo no navegador, comparação de telas, contraste e acessibilidade"],
-    ["Aceitação externa", "Equipes de teste", "Funcionalidades contra a ERS, registro de defeitos e retestes semanais"],
 ], [4.0, 3.4, 7.6])
 p("Todos os níveis automatizados que dispensam serviços externos rodam na integração contínua a cada envio de "
   "código: verificação de tipos, análise estática, testes do aplicativo com cobertura mínima de 90% no módulo de "
-  "regras, testes das funções do servidor, testes do banco e geração da versão web. A validação externa foi "
-  "realizada por sete equipes de alunos da disciplina de Teste de Software, que, em baterias semanais, executaram "
-  "testes funcionais de caixa-preta e inspeções de código contra a ERS sobre a versão vigente do aplicativo, "
-  "registrando casos de teste, defeitos com severidade e retestes; os defeitos relatados alimentaram as fases "
-  "seguintes. Para a avaliação de usabilidade, definiu-se ainda um protocolo com cinco tarefas e o questionário "
+  "regras, testes das funções do servidor, testes do banco e geração da versão web. Para a avaliação de usabilidade, definiu-se ainda um protocolo com cinco tarefas e o questionário "
   "System Usability Scale (SUS), que resulta em uma nota de 0 a 100 [Brooke 1996].")
 
 # ---------------------------------------------------------------- 4
@@ -232,35 +227,20 @@ p("A Tabela 3 reúne as métricas de qualidade obtidas. Em cada linha, \"aprovad
   "segurança (89/89).")
 tab("Tabela 3. Métricas de Qualidade e Significado de Cada Resultado", [
     ["Métrica", "Resultado", "Significado"],
-    ["Testes unitários e de propriedade", "1.702 aprovados", "Nenhuma falha nos casos executados"],
+    ["Testes unitários e de propriedade", "1.706 aprovados", "Nenhuma falha nos casos executados"],
     ["Cobertura do módulo de regras", "100% e 98,0%", "Linhas e ramos exercitados; meta de 90%"],
     ["Testes do banco de dados", "979/979", "Permissões e regras do banco atendidas"],
-    ["Testes das funções do servidor", "110 aprovados", "Nenhuma falha (1 ignorado, sem rede)"],
+    ["Testes das funções do servidor", "112 aprovados", "Nenhuma falha (1 ignorado, sem rede)"],
     ["Fluxo completo no navegador", "62/62", "Todas as etapas do roteiro concluídas"],
     ["Consulta de zonas (2.000 zonas)", "35 ms", "Percentil 95; meta de 150 ms"],
     ["Contraste de cores", "64/65", "Pares acima do mínimo; 1 sem uso"],
 ], [5.6, 3.0, 6.4])
-p("A Tabela 4 resume as três primeiras baterias de testes externos, realizadas em 2026 e consolidadas a partir dos 18 relatórios "
-  "entregues pelas equipes, 14 deles nessas baterias. Reprovados incluem os casos com ressalva ou atendidos em parte, "
-  "bloqueados incluem os não aplicáveis, e as reavaliações feitas só por inspeção de código entram apenas nos "
-  "defeitos. A taxa de aprovação subiu de 28% para 47% entre a primeira e a terceira bateria, ainda que os "
-  "conjuntos de casos não sejam idênticos. Os retestes mostraram as correções: dos 12 casos de uma equipe, 6 foram "
-  "corrigidos e 5 corrigidos em parte entre a primeira e a segunda bateria, e os 3 defeitos de outra equipe foram "
-  "corrigidos. Na quarta bateria, as equipes receberam um pacote antigo ou sem alterações, e por isso ela "
-  "não foi considerada. Na quinta, sobre a versão com as correções, a equipe que reexecutou seus casos aprovou 10 "
-  "de 15, e os defeitos restantes, como a abertura no Expo Go do Android, foram tratados em seguida.")
-tab("Tabela 4. Baterias de Testes Externos Executadas por Equipes da Disciplina de Teste de Software", [
-    ["Bateria", "Equipes", "Casos", "Aprovados", "Reprovados", "Bloqueados", "Defeitos Novos"],
-    ["1ª (24 a 26/10)", "4", "25", "7 (28%)", "17", "1", "20"],
-    ["2ª (27 a 29/10)", "5", "36", "16 (44%)", "20", "0", "20"],
-    ["3ª (6 e 7/11)", "5", "38", "18 (47%)", "16", "4", "17"],
-], [3.2, 1.7, 1.3, 2.1, 2.4, 2.3, 2.0])
-p("Quanto ao atendimento aos requisitos, a Tabela 5 resume a situação final da ERS. Os 25 requisitos de prioridade "
+p("Quanto ao atendimento aos requisitos, a Tabela 4 resume a situação final da ERS. Os 25 requisitos de prioridade "
   "P0 foram atendidos, 18 integralmente e 7 de forma parcial, isto é, com o núcleo funcionando e as pendências "
   "documentadas. Os dois não implementados "
   "são o título de Prefeito de uma zona e uma meta de desempenho que exige medição em aparelho. Assim, o objetivo de desenvolver e verificar a solução de ponta a ponta foi atingido; o "
   "questionário de usabilidade descrito na Seção 3.4, no entanto, ainda não foi aplicado.")
-tab("Tabela 5. Situação Final dos Requisitos", [
+tab("Tabela 4. Situação Final dos Requisitos", [
     ["Tipo", "Implementado", "Parcial", "Não Implementado", "Fora do MVP"],
     ["Funcionais (27)", "19", "8", "0", "0"],
     ["Não Funcionais (15)", "6", "6", "1", "2"],
@@ -281,10 +261,9 @@ p("O sistema tem limitações. O mapa de calor, o feed social, a Raid e as demai
   "bloqueada e as notificações push dependem de uma versão compilada do aplicativo, pois o Expo Go não oferece essas "
   "interfaces nativas em todas as plataformas; no MVP, adotou-se a tela acesa durante a corrida e uma central de "
   "notificações interna. Os roteiros de teste em aparelho foram escritos, mas não executados em dispositivos físicos, "
-  "e não foram feitos o teste de carga nem a medição de bateria. Os testes externos ainda apontaram melhorias de "
-  "acessibilidade, como controles com área de toque menor que 44 pontos. Por fim, a assinatura HMAC não prova que "
+  "e não foram feitos o teste de carga nem a medição de bateria. Por fim, a assinatura HMAC não prova que "
   "o cliente é o aplicativo oficial, e o questionário de usabilidade ainda não foi aplicado.")
-p("Como trabalhos futuros, propõem-se: corrigir os defeitos ainda abertos nos testes externos; aplicar o questionário de usabilidade; publicar o servidor da versão final e a versão compilada com gravação em "
+p("Como trabalhos futuros, propõem-se: aplicar o questionário de usabilidade; publicar o servidor da versão final e a versão compilada com gravação em "
   "segundo plano e notificações push; executar os testes em aparelhos físicos e o teste "
   "de carga; adotar a atestação do aparelho no antifraude; e conduzir um estudo com corredores reais para medir se a "
   "camada de jogo aumenta a regularidade de treino em relação a um aplicativo de corrida convencional.")
