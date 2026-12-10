@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de Apresentação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#101820; --preto-90:#282f36; --preto-80:#40464d;
+  --red:#D50032; --red-90:#d91a47; --red-80:#dd335b;
+  --cimento:#B1B3B3; --cimento-esc:#6c7073;
+  --claro:#F5F5F5; --branco:#ffffff;
+  --ink-dark-2:rgba(255,255,255,.72); --ink-dark-3:rgba(255,255,255,.52);
+  --out:cubic-bezier(.23,1,.32,1);
+  --out-expo:cubic-bezier(.19,1,.22,1);
+  --io:cubic-bezier(.645,.045,.355,1);
+  --rail:280px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0a0f14;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--preto)}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#deck{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:var(--preto);flex:none;transform-origin:center;cursor:default;user-select:none}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;display:flex;opacity:0;visibility:hidden;transition:opacity 450ms var(--out),visibility 0s linear 450ms}
+.slide.active{opacity:1;visibility:visible;z-index:2;transition:opacity 650ms var(--out) 60ms,visibility 0s}
+
+/* rail (painel lateral claro) */
+.rail{width:var(--rail);flex:none;background:var(--claro);padding:52px 40px 44px;display:flex;flex-direction:column;position:relative;border-right:1px solid rgba(16,24,32,.09);z-index:3}
+.logo{display:inline-flex;align-items:baseline;font-weight:500;font-size:36px;letter-spacing:-.025em;color:var(--preto);line-height:1;padding:4px 0}
+.logo .mark{display:grid;grid-template-columns:repeat(2,.19em);grid-template-rows:repeat(2,.19em);margin-left:.05em}
+.logo .mark i{display:block;width:.19em;height:.19em;border-radius:50%;background:var(--red)}
+.logo-wrap{padding:6px 0 0}
+.rail-sec{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column}
+.rail-num{font-size:118px;font-weight:100;letter-spacing:-.05em;line-height:.85;color:var(--preto)}
+.rail-rule{display:block;width:40px;height:2px;background:var(--red);margin:22px 0 16px;box-shadow:0 0 12px rgba(213,0,50,.35)}
+.rail-name{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--preto);line-height:1.5}
+.agenda{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:9px}
+.agenda li{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8c8f90;display:flex;align-items:center;gap:10px}
+.agenda li::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid #b9bbbb}
+.agenda li.on{color:var(--preto)}
+.agenda li.on::before{background:var(--red);border-color:var(--red);box-shadow:0 0 8px rgba(213,0,50,.5)}
+.rail-foot{font-size:11px;letter-spacing:.08em;color:#8c8f90;border-top:1px solid rgba(16,24,32,.1);padding-top:14px}
+
+/* main */
+.main{flex:1;position:relative;overflow:hidden;padding:68px 88px 96px}
+.main.dark{color:#fff;background:
+  radial-gradient(1100px 760px at 88% 0%,rgba(64,70,77,.55) 0%,transparent 62%),
+  radial-gradient(900px 700px at 0% 100%,rgba(8,12,17,.9) 0%,transparent 65%),
+  linear-gradient(155deg,#18212b 0%,#101820 52%,#0c1218 100%)}
+.main.dark::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.main.light{background:linear-gradient(180deg,#fff 0%,#fff 60%,#fafafa 100%);color:var(--preto)}
+.main.light::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(16,24,32,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,24,32,.035) 1px,transparent 1px);background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(900px 600px at 100% 100%,#000,transparent 70%);mask-image:radial-gradient(900px 600px at 100% 100%,#000,transparent 70%)}
+.main>*{position:relative;z-index:1}
+/* varredura vermelha na troca de slide */
+.main::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--red),rgba(213,0,50,0));transform-origin:left;transform:scaleX(0);opacity:0;z-index:4}
+.slide.active .main::after{animation:sweep 1100ms var(--io) 100ms}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+
+/* grafismo de fundo: 4 círculos em contorno */
+.bgmark{position:absolute;width:860px;height:860px;right:-250px;bottom:-300px;color:var(--cimento);opacity:.075;z-index:0;pointer-events:none;animation:spin 260s linear infinite}
+.main.light .bgmark{color:var(--preto);opacity:.05}
+.slide:not(.active) .bgmark{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* tipografia */
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cimento);display:flex;align-items:center;gap:12px}
+.main.light .eyebrow{color:var(--cimento-esc)}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(213,0,50,.6)}
+.title{font-size:50px;font-weight:200;letter-spacing:-.025em;line-height:1.1;margin:16px 0 0;max-width:1120px}
+.title b{font-weight:500}
+.title .hl{color:var(--red);font-weight:300}
+.lead{font-size:19px;font-weight:300;line-height:1.5;color:var(--ink-dark-2);max-width:900px;margin:18px 0 0}
+.main.light .lead{color:#4a5057}
+
+/* cards */
+.card{position:relative;border-radius:14px;border:1px solid rgba(177,179,179,.2);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.018));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.3),0 10px 24px rgba(0,0,0,.22),0 30px 60px rgba(0,0,0,.22);
+  transition:transform 240ms ease,border-color 240ms ease,box-shadow 240ms ease}
+.main.light .card{background:#fff;border-color:rgba(16,24,32,.11);
+  box-shadow:0 1px 2px rgba(16,24,32,.06),0 8px 20px rgba(16,24,32,.06),0 28px 56px rgba(16,24,32,.07)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-4px);border-color:rgba(213,0,50,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.3),0 16px 32px rgba(0,0,0,.28),0 40px 80px rgba(0,0,0,.28),0 0 0 1px rgba(213,0,50,.15)}
+  .main.light .card:hover{box-shadow:0 2px 4px rgba(16,24,32,.08),0 14px 28px rgba(16,24,32,.09),0 36px 72px rgba(16,24,32,.1),0 0 0 1px rgba(213,0,50,.12)}
+}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icbox{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;flex:none;border:1px solid rgba(177,179,179,.28);background:rgba(255,255,255,.04);color:#fff}
+.main.light .icbox{border-color:rgba(16,24,32,.14);background:var(--claro);color:var(--preto)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid rgba(177,179,179,.35);color:var(--cimento);white-space:nowrap}
+.main.light .chip{color:var(--cimento-esc);border-color:rgba(16,24,32,.18)}
+.chip.red,.main.light .chip.red{color:#fff;background:var(--red);border-color:var(--red);box-shadow:0 0 18px rgba(213,0,50,.45)}
+
+/* indicadores qualitativos */
+.st{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none}
+.st svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.st.ok{background:#fff;color:var(--preto)}
+.st.warn{border:1.5px solid var(--cimento);color:var(--cimento)}
+.st.no{border:1.5px dashed rgba(177,179,179,.7);color:rgba(255,255,255,.75)}
+.main.light .st.ok{background:var(--preto);color:#fff}
+.main.light .st.warn{border-color:var(--cimento-esc);color:var(--cimento-esc)}
+.main.light .st.no{border-color:#9a9d9f;color:#6c7073}
+.lvl{display:flex;gap:4px}
+.lvl i{display:block;width:22px;height:5px;border-radius:3px;background:rgba(177,179,179,.22)}
+.main.light .lvl i{background:rgba(16,24,32,.1)}
+.lvl[data-v="1"] i:nth-child(-n+1),.lvl[data-v="2"] i:nth-child(-n+2),.lvl[data-v="3"] i:nth-child(-n+3){background:#fff}
+.main.light .lvl[data-v="1"] i:nth-child(-n+1),.main.light .lvl[data-v="2"] i:nth-child(-n+2),.main.light .lvl[data-v="3"] i:nth-child(-n+3){background:var(--preto)}
+.lvl.best[data-v="3"] i{background:var(--red)!important;box-shadow:0 0 8px rgba(213,0,50,.4)}
+
+/* animações de entrada */
+.slide.active .r{animation:rise 760ms var(--out) backwards;animation-delay:calc(var(--i,0) * 85ms + 220ms)}
+.slide.active .r.fade{animation-name:fadein}
+.slide.active .r.pop{animation-name:pop}
+svg .r,svg .pop{transform-box:fill-box;transform-origin:center}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .draw{animation:draw 1400ms var(--io) forwards;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;animation:pulse 2800ms ease-out infinite}
+.slide:not(.active) .pulse::after{animation-play-state:paused}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(213,0,50,.42)}70%,100%{box-shadow:0 0 0 16px rgba(213,0,50,0)}}
+
+/* HUD */
+#hud{position:absolute;right:36px;bottom:26px;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(16,24,32,.78);border:1px solid rgba(177,179,179,.22);backdrop-filter:blur(8px);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#count{font-size:13px;font-weight:500;letter-spacing:.08em;font-variant-numeric:tabular-nums;min-width:56px}
+#count b{font-weight:600}
+#hud .hint{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cimento);padding:0 6px;border-left:1px solid rgba(177,179,179,.25)}
+#hud button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(177,179,179,.3);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,transform 120ms ease}
+#hud button:hover{background:rgba(213,0,50,.9);border-color:var(--red)}
+#hud button:active{transform:scale(.94)}
+#hud button svg{width:16px;height:16px}
+#progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(177,179,179,.18);z-index:20}
+#progress i{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 12px rgba(213,0,50,.7);transition:width 600ms var(--out)}
+
+/* ---------- slide-specific ---------- */
+/* capa */
+.cover .main{padding:0}
+.cover-art{position:absolute;right:-120px;top:50%;width:720px;height:720px;transform:translateY(-50%);z-index:0}
+.cover-text{position:absolute;left:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;max-width:900px}
+.cover h1{font-size:132px;font-weight:100;letter-spacing:-.045em;line-height:.95;margin:28px 0 0}
+.cover h2{font-size:38px;font-weight:200;letter-spacing:-.015em;line-height:1.25;margin:34px 0 0;color:var(--ink-dark-2);display:flex;align-items:center;gap:22px}
+.cover h2::before{content:"";width:56px;height:2px;background:var(--red);flex:none;box-shadow:0 0 14px rgba(213,0,50,.55)}
+.signature{font-size:15px;font-weight:300;letter-spacing:.04em;color:var(--cimento)}
+.cover .signature{position:absolute;left:96px;bottom:56px}
+.rail.coverrail .logo{font-size:58px}
+.coverrail .meta{margin-top:auto;display:grid;gap:6px}
+.coverrail .meta span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8c8f90}
+.coverrail .meta strong{font-size:22px;font-weight:300;color:var(--preto);letter-spacing:-.01em}
+
+/* objetivo */
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px}
+.obj{padding:36px 36px 34px;min-height:250px;display:flex;flex-direction:column}
+.obj .n{font-size:64px;font-weight:100;letter-spacing:-.04em;line-height:1;color:var(--cimento-esc)}
+.obj h3{font-size:30px;font-weight:300;letter-spacing:-.015em;margin:20px 0 10px}
+.obj p{font-size:17px;line-height:1.5;color:#4a5057;margin:0}
+.obj.key{border-color:rgba(213,0,50,.55)!important;box-shadow:0 0 0 1px rgba(213,0,50,.12),0 10px 30px rgba(213,0,50,.12),0 30px 60px rgba(16,24,32,.08)!important}
+.obj.key .n{color:var(--red)}
+.who{display:flex;gap:16px;margin-top:28px;align-items:stretch}
+.who .card{padding:18px 22px;display:flex;align-items:center;gap:16px}
+.who .k{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento-esc)}
+.who .v{font-size:17px;font-weight:500}
+.who .date{margin-left:auto;background:var(--preto)!important;color:#fff;border-color:var(--preto)!important}
+.who .date .k{color:var(--cimento)}
+.who .date .v{font-size:26px;font-weight:200;letter-spacing:-.02em}
+
+/* fluxo */
+.flow{position:absolute;left:88px;top:222px;width:1144px;height:540px}
+.flow svg.lines{position:absolute;inset:0;width:1144px;height:540px;overflow:visible}
+.fcard{position:absolute;top:0;width:250px;height:236px;padding:22px 22px}
+.fcard .top{display:flex;justify-content:space-between;align-items:center}
+.fcard .num{font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--cimento)}
+.fcard h3{font-size:21px;font-weight:500;letter-spacing:-.01em;margin:18px 0 8px;line-height:1.2}
+.fcard p{font-size:15px;line-height:1.45;color:var(--ink-dark-2);margin:0}
+.fcard .icbox{width:46px;height:46px}
+.fcard.focus{border-color:rgba(213,0,50,.55)}
+.fcard .tag{position:absolute;top:-12px;right:18px}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;fill:var(--cimento)}
+.lbl-soft{font-size:15px;font-weight:300;fill:rgba(255,255,255,.72)}
+.traveler{animation:travel 6.5s var(--io) 1.8s infinite;opacity:0}
+.slide:not(.active) .traveler{animation-play-state:paused}
+@keyframes travel{0%{transform:translateX(0);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translateX(894px);opacity:0}}
+
+/* entregas */
+.cols{display:grid;grid-template-columns:640px 1fr;gap:40px;margin-top:40px}
+.colhead{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento);margin-bottom:16px}
+.colhead b{font-size:13px;color:#fff;font-weight:600}
+.colhead::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(177,179,179,.35),transparent)}
+.stack{display:grid;gap:14px}
+.item{display:flex;gap:18px;padding:20px 22px;align-items:flex-start}
+.item h4{font-size:19px;font-weight:500;margin:2px 0 6px;letter-spacing:-.005em}
+.item p{font-size:15px;line-height:1.45;color:var(--ink-dark-2);margin:0}
+.item .body{flex:1}
+.item .chip{margin-left:12px;flex:none;align-self:flex-start}
+.mini{margin-top:6px;padding:20px 22px 14px}
+.mini .cap{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cimento);margin-bottom:12px}
+.mini svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* benefícios */
+.ben{display:grid;grid-template-columns:560px 1fr;gap:56px;margin-top:34px;align-items:center}
+.circles{position:relative;width:540px;height:540px}
+.circles>svg{position:absolute;inset:0;overflow:visible}
+.bcell{position:absolute;width:270px;height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 46px;border-radius:50%;transition:background-color 240ms ease}
+@media (hover:hover) and (pointer:fine){.bcell:hover{background:rgba(213,0,50,.05)}}
+.bcell .ic{width:30px;height:30px;color:var(--red)}
+.bcell h4{font-size:21px;font-weight:500;margin:12px 0 6px}
+.bcell p{font-size:14.5px;line-height:1.42;color:#4a5057;margin:0}
+.benside .card{padding:30px 32px}
+.benside h3{font-size:30px;font-weight:200;letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
+.benside p{font-size:16px;line-height:1.55;color:#4a5057;margin:0}
+.benside .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.benside .quote{margin-top:24px;font-size:22px;font-weight:300;line-height:1.4;letter-spacing:-.01em;border-left:2px solid var(--red);padding-left:20px}
+
+/* impasse */
+.imp{display:grid;grid-template-columns:1fr 220px 1fr;gap:28px;margin-top:46px;align-items:stretch}.imp .dial{align-self:center}
+.pos{padding:34px 34px 30px;min-height:330px;display:flex;flex-direction:column}
+.pos .who2{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento)}
+.pos h3{font-size:26px;font-weight:300;line-height:1.3;letter-spacing:-.012em;margin:24px 0 0}
+.pos .prop{margin-top:auto;padding-top:22px;border-top:1px solid rgba(177,179,179,.2);font-size:16px;line-height:1.5;color:var(--ink-dark-2)}
+.pos .prop span{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento);margin-bottom:6px}
+.dial{position:relative;width:220px;height:220px;display:grid;place-items:center;text-align:center}
+.dial svg{position:absolute;inset:0;overflow:visible}
+.dial strong{display:block;font-size:56px;font-weight:200;letter-spacing:-.04em;line-height:1}
+.dial span{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento);margin-top:10px;line-height:1.5}
+.common{margin-top:34px;display:flex;align-items:center;gap:20px;padding:20px 26px}
+.common .k{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento);white-space:nowrap}
+.common p{margin:0;font-size:19px;font-weight:300;line-height:1.45}
+
+/* cenários */
+.scn-head{display:flex;align-items:center;gap:16px}
+.scn{display:grid;grid-template-columns:560px 1fr;gap:48px;margin-top:30px}
+.scn figure{margin:0;padding:24px 20px 16px;display:flex;flex-direction:column;justify-content:center}
+.scn figure svg{display:block;width:100%;height:auto;overflow:visible}
+.scn figcaption{font-size:13px;color:var(--ink-dark-3);margin-top:6px;padding:0 6px}
+.rows{display:grid;gap:12px;align-content:start}
+.row{display:flex;gap:18px;align-items:flex-start;padding:16px 20px}
+.row .k{font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--cimento);display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.row p{margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,.86)}
+.whatis{font-size:18px;font-weight:300;line-height:1.5;color:var(--ink-dark-2);margin:14px 0 0;max-width:1100px}
+.whatis b{font-weight:500;color:#fff}
+.svgtxt{font-family:Inter,sans-serif}
+
+/* matriz */
+.matrix{position:relative;margin-top:34px;display:grid;grid-template-columns:330px 1fr 1fr;column-gap:20px}
+.matrix .hl{position:absolute;top:-8px;bottom:-8px;left:350px;width:calc((100% - 370px)/2);border-radius:16px;border:1px solid rgba(213,0,50,.55);background:linear-gradient(180deg,rgba(213,0,50,.035),rgba(213,0,50,.01));box-shadow:0 0 0 4px rgba(213,0,50,.04),0 18px 40px rgba(213,0,50,.1)}
+.mh{padding:14px 20px 16px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.mh h3{margin:0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.mh h3 small{display:block;font-size:13px;font-weight:400;color:var(--cimento-esc);margin-top:3px;letter-spacing:0}
+.mc{padding:15px 20px;border-top:1px solid rgba(16,24,32,.09);display:flex;gap:14px;align-items:center;position:relative;min-height:88px}
+.mc.crit{font-size:17px;font-weight:500;padding-left:0}
+.mc.crit span{display:block;font-size:13px;font-weight:400;color:var(--cimento-esc);margin-top:3px}
+.mc .t{font-size:15px;line-height:1.4;color:#2c333a}
+.mc .t .lvl{margin-bottom:7px}
+.legend{display:flex;gap:22px;font-size:13px;color:var(--cimento-esc);align-items:center}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend .st{width:24px;height:24px}
+.legend .st svg{width:12px;height:12px}
+
+/* recomendação */
+.rec{display:grid;grid-template-columns:500px 1fr;gap:56px;margin-top:6px;height:100%}
+.rec .left{display:flex;flex-direction:column;justify-content:center}
+.bigc{white-space:nowrap;font-size:116px;font-weight:100;letter-spacing:-.05em;line-height:.9;margin:26px 0 0}
+.bigc b{font-weight:400;color:var(--red);text-shadow:0 0 40px rgba(213,0,50,.35)}
+.rec .badge{align-self:flex-start;margin-top:28px;border-radius:999px}
+.rec .stmt{font-size:21px;font-weight:300;line-height:1.5;color:var(--ink-dark-2);margin:30px 0 0;border-left:2px solid var(--red);padding-left:20px}
+.args{display:grid;gap:12px;align-content:center}
+.arg{display:flex;gap:18px;align-items:center;padding:18px 22px}
+.arg h4{margin:0 0 4px;font-size:19px;font-weight:500}
+.arg p{margin:0;font-size:15px;line-height:1.45;color:var(--ink-dark-2)}
+.arg .icbox{color:#fff}
+.arg:first-child .icbox{background:var(--red);border-color:var(--red);box-shadow:0 0 22px rgba(213,0,50,.45)}
+
+/* próximos passos */
+.tl{position:relative;margin-top:60px;height:470px}
+.tl>svg{position:absolute;left:0;top:0;width:1144px;height:120px;overflow:visible}
+.steps{position:absolute;left:0;right:0;top:118px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.step{padding:24px 22px;min-height:250px}
+.step .sn{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento-esc)}
+.step h4{font-size:21px;font-weight:500;margin:16px 0 8px}
+.step p{font-size:15px;line-height:1.45;color:#4a5057;margin:0}
+.step .icbox{width:46px;height:46px;margin-top:16px}
+.step.goal{background:var(--preto)!important;border-color:var(--red)!important;color:#fff;box-shadow:0 0 0 1px rgba(213,0,50,.25),0 18px 40px rgba(213,0,50,.18),0 30px 60px rgba(16,24,32,.2)!important}
+.step.goal .sn{color:var(--red-80)}
+.step.goal p{color:rgba(255,255,255,.75)}
+.step.goal .icbox{background:var(--red);border-color:var(--red);color:#fff}
+.tl-note{position:absolute;left:0;bottom:0;font-size:15px;color:var(--cimento-esc);display:flex;align-items:center;gap:10px}
+
+/* decisão */
+.dec .main{display:flex;flex-direction:column;justify-content:center;padding-bottom:140px}.dec .q{font-size:58px;font-weight:200;letter-spacing:-.03em;line-height:1.12;margin:22px 0 0;max-width:1080px}
+.dec .q b{font-weight:400;color:#fff}
+.dec .q .hl{color:var(--red);font-weight:300}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:48px;max-width:1100px}
+.opt{padding:28px 30px;display:flex;gap:20px;align-items:flex-start}
+.opt h4{margin:0 0 8px;font-size:23px;font-weight:500}
+.opt p{margin:0;font-size:16px;line-height:1.5;color:var(--ink-dark-2)}
+.opt .letter{font-size:56px;font-weight:100;line-height:.9;letter-spacing:-.04em;color:var(--cimento)}
+.opt.yes{border-color:var(--red)!important;background:linear-gradient(180deg,rgba(213,0,50,.12),rgba(213,0,50,.03))!important}
+.opt.yes .letter{color:var(--red)}
+.dec .signature{position:absolute;left:88px;bottom:44px}
+
+/* sequência de etapas (slides 04 e 05) */
+.traveler-seq{opacity:0;animation:travelSeq 3.6s var(--io) 1.8s infinite}
+.slide:not(.active) .traveler-seq{animation-play-state:paused}
+@keyframes travelSeq{0%{transform:translateX(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(var(--dist));opacity:0}}
+.seq{margin-top:30px}
+.seq svg{display:block;width:1144px;height:56px;overflow:visible}
+.seq + .cols{margin-top:14px}
+.seqlbl{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;fill:#fff}
+.seqnum{font-size:14px;font-weight:600;fill:#fff}
+
+/* impasse (contexto + posições) */
+.ctx{display:flex;align-items:center;gap:22px;padding:18px 26px;margin-top:30px}
+.ctx .k,.common .k{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento);white-space:nowrap}
+.ctx p{margin:0;font-size:19px;font-weight:300;line-height:1.4}
+.ctx p b{font-weight:500}
+.ctx .deadline{margin-left:auto;display:flex;align-items:center;gap:16px;padding-left:26px;border-left:1px solid rgba(177,179,179,.22)}
+.ctx .deadline strong{font-size:40px;font-weight:200;letter-spacing:-.03em;line-height:1}
+.ctx .ring{width:14px;height:14px;border-radius:50%;border:1.6px solid var(--red);box-shadow:0 0 10px rgba(213,0,50,.6);flex:none}
+.imp2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.imp2 .pos{min-height:300px}
+.pos .lab{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cimento);margin-top:24px}
+.imp2 .pos h3{margin-top:8px;font-size:24px}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--preto);border:1px solid rgba(177,179,179,.35);display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--cimento);z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.imp2 + .common{margin-top:22px}
+
+/* pontos de atenção (cenário 1) */
+.attn{padding:18px 22px;border-color:rgba(213,0,50,.6)!important;background:linear-gradient(180deg,rgba(213,0,50,.12),rgba(213,0,50,.03))!important}
+.attn .ah{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+.attn .ah .st{width:28px;height:28px;background:var(--red);border:none;color:#fff;box-shadow:0 0 14px rgba(213,0,50,.55)}
+.attn ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.attn li{font-size:15.5px;line-height:1.45;color:rgba(255,255,255,.88);padding-left:18px;position:relative}
+.attn li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--red-80)}
+.attn li b{font-weight:600;color:#fff}
+
+/* decisão em aberto */
+.opt p + p{margin-top:10px}
+.opt .meta{font-size:15px;color:var(--cimento)}
+.opt .meta b{color:#fff;font-weight:500}
+
+/* modo de edição */
+#hud button.on{background:var(--red);border-color:var(--red)}
+#hud button[hidden]{display:none}
+#hud button:disabled{opacity:.35;pointer-events:none}
+#deck.editing [contenteditable="true"]{outline:1px dashed rgba(213,0,50,.65);outline-offset:4px;border-radius:3px;cursor:text;user-select:text;-webkit-user-select:text}
+#deck.editing [contenteditable="true"]:focus{outline:2px solid var(--red);background:rgba(213,0,50,.07)}
+#toast{position:absolute;left:50%;bottom:84px;transform:translate(-50%,8px);z-index:30;padding:12px 20px;border-radius:12px;background:rgba(16,24,32,.94);border:1px solid rgba(177,179,179,.25);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity 200ms ease,transform 200ms var(--out);max-width:760px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce){
+  .slide,.slide.active{transition:none}
+  .slide.active .r,.slide.active .r.fade,.slide.active .r.pop{animation:none}
+  .draw{stroke-dashoffset:0}
+  .slide.active .draw{animation:none}
+  .bgmark{animation:none}
+  .pulse::after{animation:none;box-shadow:0 0 0 4px rgba(213,0,50,.18)}
+  .traveler,.traveler-seq{display:none}
+  .slide.active .main::after{animation:none}
+  .card,#progress i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5L12 3z"/><path d="M2.5 12.5 12 17.5l9.5-5"/><path d="M2.5 17 12 22l9.5-5"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.6"/></symbol>
+  <symbol id="i-gen" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13 14h3.5M7.5 17h3"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.8 4.5 5.8"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="9" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.2"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.2"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.2"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-replan" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 5.7 6.1L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-nocopy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/><path d="M3 21 21 3"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M12 3v18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8.5 16v-4M12.5 16V8M16.5 16v-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h5"/></symbol>
+  <symbol id="i-build" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.3-.3-2.3 2.8-2.4z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M12 19v.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 21V6l7-3v18"/><path d="M11 9l9 3v9"/><path d="M2 21h20"/><path d="M7 8h1M7 12h1M7 16h1M15 14h1M15 17h1"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7"/></symbol>
+  <symbol id="i-cancel" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<div id="viewport">
+<div id="deck" role="region" aria-roledescription="apresentação" aria-label="Modelo de apresentação">
+
+<!-- 01 CAPA -->
+<section class="slide cover" data-name="Abertura" data-cover="1" aria-label="Capa">
+  <div class="main dark">
+    <svg class="cover-art" viewBox="0 0 720 720" aria-hidden="true">
+      <g fill="none" stroke="#B1B3B3" stroke-width="1" opacity=".55">
+        <path class="draw" style="--d:200" pathLength="1" d="M360 30a330 330 0 1 1 0 660a330 330 0 1 1 0-660z" stroke-opacity=".35" />
+        <path class="draw" style="--d:350" pathLength="1" d="M0 360H720M360 0V720" stroke-opacity=".25"/>
+        <path class="draw" style="--d:500" pathLength="1" d="M127 127 593 593M593 127 127 593" stroke-opacity=".18"/>
+        <path class="draw" style="--d:500" pathLength="1" d="M240 120a120 120 0 1 1 0 240a120 120 0 1 1 0-240z"/>
+        <path class="draw" style="--d:650" pathLength="1" d="M480 120a120 120 0 1 1 0 240a120 120 0 1 1 0-240z"/>
+        <path class="draw" style="--d:800" pathLength="1" d="M240 360a120 120 0 1 1 0 240a120 120 0 1 1 0-240z"/>
+      </g>
+      <path class="draw" style="--d:950;filter:drop-shadow(0 0 8px rgba(213,0,50,.6))" pathLength="1" fill="none" stroke="#D50032" stroke-width="1.6" d="M480 360a120 120 0 1 1 0 240a120 120 0 1 1 0-240z"/>
+    </svg>
+    <div class="cover-text">
+      <div class="eyebrow r" style="--i:0"><span class="dot"></span>Área ou projeto</div>
+      <h1 class="r" style="--i:1">Título da<br>apresentação</h1>
+      <h2 class="r" style="--i:2">Subtítulo com a mensagem principal</h2>
+    </div>
+    <div class="signature r fade" style="--i:5">Novas formas de viver.</div>
+  </div>
+</section>
+
+<!-- 02 OBJETIVO -->
+<section class="slide" data-name="Objetivo" aria-label="Objetivo da reunião">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Objetivo da reunião</div>
+    <h2 class="title r" style="--i:1">O que queremos <b>sair daqui</b> com <span class="hl">uma decisão</span>.</h2>
+    <div class="obj-grid">
+      <div class="card obj r" style="--i:2">
+        <div class="n">01</div>
+        <h3>Primeiro objetivo</h3>
+        <p>Frase curta explicando o que será apresentado e por que importa.</p>
+      </div>
+      <div class="card obj key r" style="--i:3">
+        <div class="n">02</div>
+        <h3>Objetivo principal</h3>
+        <p>O card em destaque é a decisão ou o pedido central da reunião.</p>
+      </div>
+    </div>
+    <div class="who">
+      <div class="card r" style="--i:4"><div><div class="k">Apresentado a</div><div class="v">Público da reunião</div></div></div>
+      <div class="card r" style="--i:5"><div><div class="k">Envolvidos</div><div class="v">Área A · Área B · Área C</div></div></div>
+      <div class="card date r" style="--i:6"><div><div class="k">Prazo</div><div class="v">dd/mm</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FLUXO -->
+<section class="slide" data-name="Fluxo" aria-label="Visão do fluxo em quatro etapas">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Visão do fluxo</div>
+    <h2 class="title r" style="--i:1">Da primeira etapa <b>ao resultado final</b>.</h2>
+    <div class="flow">
+      <svg class="lines" viewBox="0 0 1144 540" role="img" aria-label="Quatro etapas em sequência; a última pode voltar para a terceira.">
+        <g fill="none" stroke="#B1B3B3" stroke-width="1.2" stroke-opacity=".55">
+          <path class="draw" style="--d:500" pathLength="1" d="M125 240V278"/>
+          <path class="draw" style="--d:600" pathLength="1" d="M423 240V278"/>
+          <path class="draw" style="--d:700" pathLength="1" d="M721 240V278"/>
+          <path class="draw" style="--d:800" pathLength="1" d="M1019 240V278"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="1.6">
+          <path class="draw" style="--d:900" pathLength="1" d="M137 290H408"/>
+          <path class="draw" style="--d:1150" pathLength="1" d="M435 290H706"/>
+          <path class="draw" style="--d:1400" pathLength="1" d="M733 290H1004"/>
+        </g>
+        <g fill="#fff" class="r fade" style="--i:16">
+          <polygon points="400,285 410,290 400,295"/>
+          <polygon points="698,285 708,290 698,295"/>
+          <polygon points="996,285 1006,290 996,295"/>
+        </g>
+        <path class="draw" style="--d:1700" pathLength="1" fill="none" stroke="#D50032" stroke-width="1.6" d="M1019 303C1019 400 721 400 721 306"/>
+        <polygon class="r fade" style="--i:22" points="716,316 721,305 726,316" fill="#D50032"/>
+        <g class="svgtxt">
+          <text class="lbl r fade" style="--i:12" x="272" y="272" text-anchor="middle">o que liga 1 a 2</text>
+          <text class="lbl r fade" style="--i:14" x="570" y="272" text-anchor="middle">o que liga 2 a 3</text>
+          <text class="lbl r fade" style="--i:16" x="868" y="272" text-anchor="middle">o que liga 3 a 4</text>
+          <text class="lbl-soft r fade" style="--i:22" x="870" y="410" text-anchor="middle">exceção: volta para a etapa 3</text>
+        </g>
+        <g>
+          <circle class="r pop" style="--i:8" cx="125" cy="290" r="9" fill="#101820" stroke="#fff" stroke-width="1.5"/>
+          <circle class="r pop" style="--i:10" cx="423" cy="290" r="9" fill="#101820" stroke="#fff" stroke-width="1.5"/>
+          <circle class="r pop" style="--i:12" cx="721" cy="290" r="9" fill="#101820" stroke="#D50032" stroke-width="1.8"/>
+          <circle class="r pop" style="--i:14" cx="1019" cy="290" r="9" fill="#101820" stroke="#fff" stroke-width="1.5"/>
+        </g>
+        <circle class="traveler" cx="125" cy="290" r="4.5" fill="#D50032" style="filter:drop-shadow(0 0 6px rgba(213,0,50,.9))"/>
+        <text class="svgtxt r fade" style="--i:24;font-size:15px;font-weight:300" x="0" y="500" fill="rgba(255,255,255,.55)">Frase de rodapé que resume o fluxo em uma linha.</text>
+      </svg>
+      <div class="card fcard r" style="--i:2;left:0">
+        <div class="top"><span class="num">ETAPA 01</span><span class="icbox"><svg class="ic"><use href="#i-layers"/></svg></span></div>
+        <h3>Nome da etapa</h3>
+        <p>Descrição curta do que acontece nesta etapa.</p>
+      </div>
+      <div class="card fcard r" style="--i:3;left:298px">
+        <div class="top"><span class="num">ETAPA 02</span><span class="icbox"><svg class="ic"><use href="#i-gen"/></svg></span></div>
+        <h3>Nome da etapa</h3>
+        <p>Descrição curta do que acontece nesta etapa.</p>
+      </div>
+      <div class="card fcard focus r" style="--i:4;left:596px">
+        <span class="chip red tag">Em foco</span>
+        <div class="top"><span class="num">ETAPA 03</span><span class="icbox"><svg class="ic"><use href="#i-calendar"/></svg></span></div>
+        <h3>Etapa em destaque</h3>
+        <p>A etapa em vermelho é a que a reunião vai aprofundar.</p>
+      </div>
+      <div class="card fcard r" style="--i:5;left:894px">
+        <div class="top"><span class="num">ETAPA 04</span><span class="icbox"><svg class="ic"><use href="#i-history"/></svg></span></div>
+        <h3>Nome da etapa</h3>
+        <p>Descrição curta do que acontece nesta etapa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ENTREGAS 1 -->
+<section class="slide" data-name="Entregas · etapas 1 e 2" aria-label="Entregas das etapas 1 e 2">
+  <div class="main dark">
+    <div class="scn-head r" style="--i:0"><div class="eyebrow"><span class="dot"></span>O que já foi entregue</div><span class="chip">Status · em validação</span></div>
+    <h2 class="title r" style="--i:1">A etapa 1 <b>alimenta a etapa 2</b>.</h2>
+    <div class="seq">
+      <svg viewBox="0 0 1144 56" role="img" aria-label="Etapa 01 vem primeiro e alimenta a etapa 02.">
+        <g class="svgtxt">
+          <circle class="r pop" style="--i:2" cx="24" cy="28" r="22" fill="#101820" stroke="#fff" stroke-width="1.5"/>
+          <text class="seqnum r fade" style="--i:2" x="24" y="33" text-anchor="middle">01</text>
+          <text class="seqlbl r fade" style="--i:3" x="60" y="33">Nome da etapa 1</text>
+          <path class="draw" style="--d:700" pathLength="1" d="M320 28H646" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <polygon class="r fade" style="--i:9" points="640,22 652,28 640,34" fill="#fff"/>
+          <text class="lbl r fade" style="--i:8" x="483" y="18" text-anchor="middle">o que conecta as etapas</text>
+          <circle class="traveler-seq" cx="320" cy="28" r="4" fill="#D50032" style="--dist:318px;filter:drop-shadow(0 0 6px rgba(213,0,50,.9))"/>
+          <circle class="r pop" style="--i:6" cx="704" cy="28" r="22" fill="#101820" stroke="#fff" stroke-width="1.5"/>
+          <text class="seqnum r fade" style="--i:6" x="704" y="33" text-anchor="middle">02</text>
+          <text class="seqlbl r fade" style="--i:7" x="740" y="33">Nome da etapa 2</text>
+        </g>
+      </svg>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="stack">
+          <div class="card item r" style="--i:3"><span class="icbox"><svg class="ic"><use href="#i-sheet"/></svg></span><div class="body"><h4>Entrega A</h4><p>Uma ou duas linhas sobre o que foi feito e o ganho que traz.</p></div><span class="chip">Categoria</span></div>
+          <div class="card item r" style="--i:4"><span class="icbox"><svg class="ic"><use href="#i-stamp"/></svg></span><div class="body"><h4>Entrega B</h4><p>Uma ou duas linhas sobre o que foi feito e o ganho que traz.</p></div><span class="chip">Categoria</span></div>
+          <div class="card item r" style="--i:5"><span class="icbox"><svg class="ic"><use href="#i-compare"/></svg></span><div class="body"><h4>Entrega C</h4><p>Uma ou duas linhas sobre o que foi feito e o ganho que traz.</p></div><span class="chip">Categoria</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="stack">
+          <div class="card item r" style="--i:7"><span class="icbox"><svg class="ic"><use href="#i-gen"/></svg></span><div class="body"><h4>Entrega D</h4><p>Descrição curta da entrega.</p></div></div>
+          <div class="card item r" style="--i:8"><span class="icbox"><svg class="ic"><use href="#i-shield"/></svg></span><div class="body"><h4>Entrega E</h4><p>Descrição curta da entrega.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ENTREGAS 2 -->
+<section class="slide" data-name="Entregas · etapas 3 e 4" aria-label="Entregas das etapas 3 e 4">
+  <div class="main dark">
+    <div class="scn-head r" style="--i:0"><div class="eyebrow"><span class="dot"></span>O que já foi entregue</div><span class="chip">Status · em validação</span><span class="chip red">Em foco</span></div>
+    <h2 class="title r" style="--i:1">A etapa 3 <b>gera o histórico</b>.</h2>
+    <div class="seq">
+      <svg viewBox="0 0 1144 56" role="img" aria-label="Etapa 03 vem primeiro e alimenta a etapa 04.">
+        <g class="svgtxt">
+          <circle class="r pop" style="--i:2" cx="24" cy="28" r="22" fill="#101820" stroke="#D50032" stroke-width="1.8"/>
+          <text class="seqnum r fade" style="--i:2" x="24" y="33" text-anchor="middle">03</text>
+          <text class="seqlbl r fade" style="--i:3" x="60" y="33">Nome da etapa 3</text>
+          <path class="draw" style="--d:700" pathLength="1" d="M372 28H646" stroke="#fff" stroke-width="1.6" fill="none"/>
+          <polygon class="r fade" style="--i:9" points="640,22 652,28 640,34" fill="#fff"/>
+          <text class="lbl r fade" style="--i:8" x="509" y="18" text-anchor="middle">o que conecta as etapas</text>
+          <circle class="traveler-seq" cx="372" cy="28" r="4" fill="#D50032" style="--dist:266px;filter:drop-shadow(0 0 6px rgba(213,0,50,.9))"/>
+          <circle class="r pop" style="--i:6" cx="704" cy="28" r="22" fill="#101820" stroke="#fff" stroke-width="1.5"/>
+          <text class="seqnum r fade" style="--i:6" x="704" y="33" text-anchor="middle">04</text>
+          <text class="seqlbl r fade" style="--i:7" x="740" y="33">Nome da etapa 4</text>
+        </g>
+      </svg>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="stack">
+          <div class="card item r" style="--i:3"><span class="icbox"><svg class="ic"><use href="#i-layers"/></svg></span><div class="body"><h4>Entrega F</h4><p>Uma ou duas linhas sobre o que foi feito e o ganho que traz.</p></div></div>
+          <div class="card item r" style="--i:4"><span class="icbox"><svg class="ic"><use href="#i-calendar"/></svg></span><div class="body"><h4>Entrega G</h4><p>Uma ou duas linhas sobre o que foi feito e o ganho que traz.</p></div><span class="chip">Categoria</span></div>
+          <div class="card item r" style="--i:5"><span class="icbox"><svg class="ic"><use href="#i-panel"/></svg></span><div class="body"><h4>Entrega H</h4><p>Uma ou duas linhas sobre o que foi feito e o ganho que traz.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="stack">
+          <div class="card item r" style="--i:7"><span class="icbox"><svg class="ic"><use href="#i-history"/></svg></span><div class="body"><h4>Entrega I</h4><p>Descrição curta da entrega.</p></div></div>
+          <div class="card item r" style="--i:8"><span class="icbox"><svg class="ic"><use href="#i-replan"/></svg></span><div class="body"><h4>Entrega J</h4><p>Descrição curta da entrega.</p></div></div>
+          <div class="card mini r" style="--i:9">
+            <div class="cap">Mini diagrama de apoio</div>
+            <svg viewBox="0 0 460 96" role="img" aria-label="Estado anterior passa para o estado atual.">
+              <g class="svgtxt" font-size="13">
+                <rect x="0" y="4" width="190" height="64" rx="10" fill="rgba(255,255,255,.03)" stroke="#B1B3B3" stroke-opacity=".45" stroke-dasharray="3 4"/>
+                <text x="16" y="28" fill="#B1B3B3" font-weight="600" letter-spacing="1.5">ANTES</text>
+                <text x="16" y="50" fill="rgba(255,255,255,.7)">como era</text>
+                <rect x="270" y="4" width="190" height="64" rx="10" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-opacity=".7"/>
+                <text x="286" y="28" fill="#fff" font-weight="600" letter-spacing="1.5">DEPOIS</text>
+                <text x="286" y="50" fill="rgba(255,255,255,.75)">como fica</text>
+                <text x="230" y="90" fill="#dd335b" text-anchor="middle" font-weight="500">o que muda</text>
+              </g>
+              <path class="draw" style="--d:1300" pathLength="1" d="M192 36H262" stroke="#D50032" stroke-width="1.6" fill="none"/>
+              <polygon class="r fade" style="--i:16" points="256,31 266,36 256,41" fill="#D50032"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 BENEFÍCIOS -->
+<section class="slide" data-name="Benefícios" aria-label="Benefícios">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Benefícios</div>
+    <h2 class="title r" style="--i:1">Quatro ganhos <b>em uma frase cada</b>.</h2>
+    <div class="ben">
+      <div class="circles">
+        <svg viewBox="0 0 540 540" aria-hidden="true">
+          <g fill="none" stroke="#101820" stroke-opacity=".35" stroke-width="1">
+            <path class="draw" style="--d:300" pathLength="1" d="M135 0a135 135 0 1 1 0 270a135 135 0 1 1 0-270z"/>
+            <path class="draw" style="--d:450" pathLength="1" d="M405 0a135 135 0 1 1 0 270a135 135 0 1 1 0-270z"/>
+            <path class="draw" style="--d:600" pathLength="1" d="M135 270a135 135 0 1 1 0 270a135 135 0 1 1 0-270z"/>
+            <path class="draw" style="--d:750" pathLength="1" d="M405 270a135 135 0 1 1 0 270a135 135 0 1 1 0-270z"/>
+          </g>
+          <circle class="r pop" style="--i:12" cx="270" cy="270" r="5" fill="#D50032"/>
+        </svg>
+        <div class="bcell r" style="--i:3;left:0;top:0"><svg class="ic"><use href="#i-route"/></svg><h4>Benefício 1</h4><p>Uma frase curta sobre o ganho.</p></div>
+        <div class="bcell r" style="--i:4;left:270px;top:0"><svg class="ic"><use href="#i-stamp"/></svg><h4>Benefício 2</h4><p>Uma frase curta sobre o ganho.</p></div>
+        <div class="bcell r" style="--i:5;left:0;top:270px"><svg class="ic"><use href="#i-history"/></svg><h4>Benefício 3</h4><p>Uma frase curta sobre o ganho.</p></div>
+        <div class="bcell r" style="--i:6;left:270px;top:270px"><svg class="ic"><use href="#i-grid"/></svg><h4>Benefício 4</h4><p>Uma frase curta sobre o ganho.</p></div>
+      </div>
+      <div class="benside">
+        <div class="quote r" style="--i:8;font-size:34px;font-weight:200;line-height:1.3;margin-top:0;padding-left:28px">Uma frase de impacto que resume <b style="font-weight:500">o porquê</b> desses ganhos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 DILEMA -->
+<section class="slide" data-name="O dilema" aria-label="O dilema">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>O dilema</div>
+    <h2 class="title r" style="--i:1">A pergunta que <b>precisa ser respondida</b>?</h2>
+    <div class="card ctx r" style="--i:2">
+      <span class="icbox"><svg class="ic"><use href="#i-calendar"/></svg></span>
+      <div><div class="k">Onde estamos</div><p>Contexto em uma frase: <b>o ponto em que o trabalho está</b> agora.</p></div>
+      <div class="deadline"><span class="ring"></span><div><div class="k">Prazo</div><strong>dd/mm</strong></div></div>
+    </div>
+    <div class="imp2">
+      <div class="card pos r" style="--i:3">
+        <div class="who2"><span class="icbox"><svg class="ic"><use href="#i-people"/></svg></span>Lado A</div>
+        <div class="lab">Posição</div>
+        <h3>O que o lado A defende, em uma ou duas linhas.</h3>
+        <div class="prop"><span>Proposta</span>O que o lado A propõe fazer.</div>
+      </div>
+      <div class="vs r fade" style="--i:5">OU</div>
+      <div class="card pos r" style="--i:4">
+        <div class="who2"><span class="icbox"><svg class="ic"><use href="#i-gen"/></svg></span>Lado B</div>
+        <div class="lab">Posição</div>
+        <h3>O que o lado B defende, em uma ou duas linhas.</h3>
+        <div class="prop"><span>Proposta</span>O que o lado B propõe fazer.</div>
+      </div>
+    </div>
+    <div class="card common r" style="--i:6">
+      <span class="k">Ponto em comum</span>
+      <p>Onde os dois lados concordam. A diferença está em <b style="font-weight:500">um ponto específico</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 OPÇÃO A -->
+<section class="slide" data-name="Opção A" aria-label="Opção A">
+  <div class="main dark">
+    <div class="scn-head r" style="--i:0"><div class="eyebrow"><span class="dot"></span>Opção A</div><span class="chip red">Recomendada</span></div>
+    <h2 class="title r" style="--i:1">Nome da opção <b>em poucas palavras</b>.</h2>
+    <p class="whatis r" style="--i:2"><b>O que é:</b> uma frase explicando a opção de forma simples.</p>
+    <div class="scn">
+      <figure class="card r" style="--i:3">
+        <svg viewBox="0 0 560 400" role="img" aria-label="Diagrama da opção A: entrada, processo e resultado, com uma equipe que define e consulta o resultado.">
+          <g class="svgtxt">
+            <rect class="r fade" style="--i:4" x="0" y="20" width="560" height="236" rx="16" fill="rgba(255,255,255,.025)" stroke="#B1B3B3" stroke-opacity=".5" stroke-dasharray="4 6"/>
+            <text class="r fade" style="--i:4" x="20" y="50" fill="#B1B3B3" font-size="12" font-weight="600" letter-spacing="1.8">ESCOPO DA OPÇÃO</text>
+
+            <g class="r" style="--i:6">
+              <rect x="20" y="96" width="150" height="100" rx="12" fill="rgba(255,255,255,.04)" stroke="#B1B3B3" stroke-opacity=".55"/>
+              <text x="95" y="140" text-anchor="middle" fill="#fff" font-size="15" font-weight="500">Entrada</text>
+              <text x="95" y="162" text-anchor="middle" fill="#B1B3B3" font-size="12.5">origem</text>
+            </g>
+            <path class="draw" style="--d:900" pathLength="1" d="M172 146H198" stroke="#fff" stroke-width="1.5" fill="none"/>
+            <polygon class="r fade" style="--i:10" points="196,141 205,146 196,151" fill="#fff"/>
+
+            <g class="r" style="--i:8">
+              <rect x="205" y="96" width="150" height="100" rx="12" fill="rgba(255,255,255,.07)" stroke="#fff" stroke-opacity=".7"/>
+              <text x="280" y="140" text-anchor="middle" fill="#fff" font-size="15" font-weight="500">Processo</text>
+              <text x="280" y="162" text-anchor="middle" fill="#B1B3B3" font-size="12.5">como funciona</text>
+            </g>
+            <path class="draw" style="--d:1200" pathLength="1" d="M357 146H383" stroke="#fff" stroke-width="1.5" fill="none"/>
+            <polygon class="r fade" style="--i:13" points="381,141 390,146 381,151" fill="#fff"/>
+
+            <g class="r pop" style="--i:11">
+              <rect x="390" y="96" width="150" height="100" rx="12" fill="rgba(213,0,50,.12)" stroke="#D50032" stroke-width="1.6" style="filter:drop-shadow(0 0 12px rgba(213,0,50,.45))"/>
+              <text x="465" y="140" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Resultado</text>
+              <text x="465" y="162" text-anchor="middle" fill="#dd335b" font-size="12.5" font-weight="600">em destaque</text>
+            </g>
+
+            <g class="r" style="--i:14">
+              <rect x="390" y="316" width="150" height="56" rx="12" fill="rgba(255,255,255,.05)" stroke="#B1B3B3" stroke-opacity=".55"/>
+              <text x="465" y="349" text-anchor="middle" fill="#fff" font-size="14" font-weight="500">Equipe</text>
+            </g>
+            <path class="draw" style="--d:1500" pathLength="1" d="M440 314V206" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" fill="none"/>
+            <polygon class="r fade" style="--i:16" points="435,208 440,198 445,208" fill="#fff"/>
+            <path class="draw" style="--d:1650" pathLength="1" d="M490 198V306" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" fill="none"/>
+            <polygon class="r fade" style="--i:17" points="485,304 490,314 495,304" fill="#fff"/>
+            <text class="lbl-soft r fade" style="--i:16" x="430" y="290" text-anchor="end" font-size="12.5">define</text>
+            <text class="lbl-soft r fade" style="--i:17" x="500" y="290" font-size="12.5">consulta</text>
+
+            <text class="r fade" style="--i:18" x="0" y="300" fill="#B1B3B3" font-size="13" font-weight="600" letter-spacing="1.6">VANTAGEM EM CAIXA ALTA</text>
+            <text class="r fade" style="--i:18" x="0" y="322" fill="#B1B3B3" font-size="13" font-weight="600" letter-spacing="1.6">OUTRA VANTAGEM</text>
+          </g>
+        </svg>
+      </figure>
+      <div class="rows">
+        <div class="card row r" style="--i:5"><span class="st ok" aria-label="Favorável"><svg><use href="#i-check"/></svg></span><div><div class="k">Critério 1</div><p>Por que a opção é favorável neste critério.</p></div></div>
+        <div class="card row r" style="--i:6"><span class="st ok" aria-label="Favorável"><svg><use href="#i-check"/></svg></span><div><div class="k">Critério 2</div><p>Por que a opção é favorável neste critério.</p></div></div>
+        <div class="card attn r" style="--i:7">
+          <div class="ah"><span class="st" aria-hidden="true"><svg><use href="#i-alert"/></svg></span>Pontos de atenção</div>
+          <ul>
+            <li><b>Prazo:</b> o que pode afetar o prazo.</li>
+            <li><b>Esforço:</b> o que ainda precisa ser dimensionado.</li>
+            <li><b>Participação:</b> quem precisa estar envolvido.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 OPÇÃO B -->
+<section class="slide" data-name="Opção B" aria-label="Opção B">
+  <div class="main dark">
+    <div class="scn-head r" style="--i:0"><div class="eyebrow"><span class="dot"></span>Opção B</div><span class="chip"><svg class="ic" style="width:13px;height:13px;stroke-width:2.4"><use href="#i-x"/></svg>Não recomendada</span></div>
+    <h2 class="title r" style="--i:1">Por que esta opção <b>não se sustenta</b>.</h2>
+    <p class="whatis r" style="--i:2"><b>O que foi proposto:</b> uma frase explicando a opção alternativa.</p>
+    <div class="scn">
+      <figure class="card r" style="--i:3">
+        <svg viewBox="0 0 560 400" role="img" aria-label="Duas ferramentas paralelas que geram duas versões da mesma informação.">
+          <g class="svgtxt">
+            <text x="95" y="96" text-anchor="middle" fill="#B1B3B3" font-size="12" font-weight="600" letter-spacing="1.8">FERRAMENTA 1</text>
+            <g class="r" style="--i:6">
+              <rect x="10" y="110" width="170" height="180" rx="8" fill="rgba(255,255,255,.04)" stroke="#B1B3B3" stroke-opacity=".55"/>
+              <rect x="10" y="110" width="170" height="28" rx="8" fill="rgba(177,179,179,.18)"/>
+              <path d="M10 168H180M10 198H180M10 228H180M10 258H180M60 110V290M120 110V290" stroke="#B1B3B3" stroke-opacity=".3" fill="none"/>
+            </g>
+            <text x="95" y="314" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="13">onde é feito</text>
+
+            <text x="465" y="96" text-anchor="middle" fill="#B1B3B3" font-size="12" font-weight="600" letter-spacing="1.8">FERRAMENTA 2</text>
+            <g class="r" style="--i:7">
+              <rect x="380" y="110" width="170" height="180" rx="8" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-opacity=".55"/>
+              <path d="M380 138H550" stroke="#fff" stroke-opacity=".3"/>
+              <circle cx="396" cy="124" r="3.5" fill="#B1B3B3"/><circle cx="408" cy="124" r="3.5" fill="#B1B3B3"/><circle cx="420" cy="124" r="3.5" fill="#B1B3B3"/>
+              <rect x="396" y="156" width="110" height="8" rx="4" fill="rgba(255,255,255,.3)"/>
+              <rect x="396" y="180" width="138" height="8" rx="4" fill="rgba(255,255,255,.18)"/>
+              <rect x="396" y="204" width="90" height="8" rx="4" fill="rgba(255,255,255,.18)"/>
+              <rect x="396" y="228" width="124" height="8" rx="4" fill="rgba(255,255,255,.18)"/>
+            </g>
+            <text x="465" y="314" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="13">onde é acompanhado</text>
+
+            <path class="draw" style="--d:900" pathLength="1" d="M186 160C250 118 310 118 372 160" stroke="#fff" stroke-width="1.5" fill="none"/>
+            <polygon class="r fade" style="--i:12" points="363,159 374,161 368,151" fill="#fff"/>
+            <text class="lbl r fade" style="--i:12" x="280" y="112" text-anchor="middle" font-size="11">1 · primeiro movimento</text>
+
+            <path class="r fade" style="--i:14" d="M374 245C310 290 250 290 188 245" stroke="#B1B3B3" stroke-width="1.5" stroke-dasharray="5 6" fill="none"/>
+            <polygon class="r fade" style="--i:14" points="196,246 185,243 191,253" fill="#B1B3B3"/>
+            <text class="lbl r fade" style="--i:15" x="280" y="350" text-anchor="middle" font-size="11">2 · retrabalho de volta</text>
+
+            <circle class="r pop" style="--i:16" cx="280" cy="203" r="25" fill="#101820" stroke="#fff" stroke-opacity=".8" stroke-width="1.3"/>
+            <text class="r pop" style="--i:16" x="280" y="213" text-anchor="middle" fill="#fff" font-size="28" font-weight="300">≠</text>
+            <text class="r fade" style="--i:17" x="280" y="246" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="12">duas versões</text>
+
+            <text class="r fade" style="--i:18" x="0" y="396" fill="#B1B3B3" font-size="13" font-weight="600" letter-spacing="1.6">PROBLEMA PRINCIPAL EM CAIXA ALTA</text>
+          </g>
+        </svg>
+      </figure>
+      <div class="rows">
+        <div class="card row r" style="--i:5"><span class="st no" aria-label="Desfavorável"><svg><use href="#i-x"/></svg></span><div><div class="k">Critério 1</div><p>Por que a opção é desfavorável neste critério.</p></div></div>
+        <div class="card row r" style="--i:6"><span class="st no" aria-label="Desfavorável"><svg><use href="#i-x"/></svg></span><div><div class="k">Critério 2</div><p>Por que a opção é desfavorável neste critério.</p></div></div>
+        <div class="card row r" style="--i:7"><span class="st no" aria-label="Desfavorável"><svg><use href="#i-x"/></svg></span><div><div class="k">Riscos</div><p>Os principais riscos desta opção.</p></div></div>
+        <div class="card row r" style="--i:8"><span class="st warn" aria-label="Atenção"><svg><use href="#i-alert"/></svg></span><div><div class="k">Prazo</div><p>O efeito desta opção no prazo.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 COMPARATIVO -->
+<section class="slide" data-name="Comparativo" aria-label="Opção A comparada à opção B">
+  <div class="main light">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div>
+        <div class="eyebrow r" style="--i:0"><span class="dot"></span>Comparativo</div>
+        <h2 class="title r" style="--i:1">Por que <b>a opção A</b>.</h2>
+      </div>
+      <div class="legend r fade" style="--i:2">
+        <span><span class="st ok"><svg><use href="#i-check"/></svg></span>Favorável</span>
+        <span><span class="st warn"><svg><use href="#i-alert"/></svg></span>Atenção</span>
+        <span><span class="st no"><svg><use href="#i-x"/></svg></span>Desfavorável</span>
+      </div>
+    </div>
+    <div class="matrix" role="table" aria-label="Opção A comparada à opção B">
+      <div class="hl r fade" style="--i:3"></div>
+      <div class="mh r" style="--i:3" role="columnheader"></div>
+      <div class="mh r" style="--i:3" role="columnheader"><h3>Opção A<small>Resumo da opção</small></h3><span class="chip red">Recomendada</span></div>
+      <div class="mh r" style="--i:3" role="columnheader"><h3>Opção B<small>Resumo da opção</small></h3></div>
+
+      <div class="mc crit r" style="--i:4" role="rowheader"><div>Critério 1<span>O que este critério mede</span></div></div>
+      <div class="mc r" style="--i:4"><span class="st ok"><svg><use href="#i-check"/></svg></span><div class="t"><div class="lvl best" data-v="3"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção A</span></div></div>
+      <div class="mc r" style="--i:4"><span class="st warn"><svg><use href="#i-alert"/></svg></span><div class="t"><div class="lvl" data-v="2"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção B</span></div></div>
+
+      <div class="mc crit r" style="--i:5" role="rowheader"><div>Critério 2<span>O que este critério mede</span></div></div>
+      <div class="mc r" style="--i:5"><span class="st ok"><svg><use href="#i-check"/></svg></span><div class="t"><div class="lvl best" data-v="3"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção A</span></div></div>
+      <div class="mc r" style="--i:5"><span class="st no"><svg><use href="#i-x"/></svg></span><div class="t"><div class="lvl" data-v="1"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção B</span></div></div>
+
+      <div class="mc crit r" style="--i:6" role="rowheader"><div>Critério 3<span>O que este critério mede</span></div></div>
+      <div class="mc r" style="--i:6"><span class="st ok"><svg><use href="#i-check"/></svg></span><div class="t"><div class="lvl best" data-v="3"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção A</span></div></div>
+      <div class="mc r" style="--i:6"><span class="st no"><svg><use href="#i-x"/></svg></span><div class="t"><div class="lvl" data-v="1"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção B</span></div></div>
+
+      <div class="mc crit r" style="--i:7" role="rowheader"><div>Riscos<span>O que pode dar errado</span></div></div>
+      <div class="mc r" style="--i:7"><span class="st warn"><svg><use href="#i-alert"/></svg></span><div class="t"><div class="lvl" data-v="2"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção A</span></div></div>
+      <div class="mc r" style="--i:7"><span class="st no"><svg><use href="#i-x"/></svg></span><div class="t"><div class="lvl" data-v="1"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção B</span></div></div>
+
+      <div class="mc crit r" style="--i:8" role="rowheader"><div>Prazo<span>Avaliação qualitativa</span></div></div>
+      <div class="mc r" style="--i:8"><span class="st warn"><svg><use href="#i-alert"/></svg></span><div class="t"><div class="lvl" data-v="2"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção A</span></div></div>
+      <div class="mc r" style="--i:8"><span class="st warn"><svg><use href="#i-alert"/></svg></span><div class="t"><div class="lvl" data-v="2"><i></i><i></i><i></i></div><span class="tx">Avaliação curta da opção B</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 RECOMENDAÇÃO -->
+<section class="slide" data-name="Recomendação" aria-label="Recomendação">
+  <div class="main dark">
+    <div class="rec">
+      <div class="left">
+        <div class="eyebrow r" style="--i:0"><span class="dot"></span>Recomendação</div>
+        <div class="bigc r" style="--i:1">Opção <b>A</b></div>
+        <span class="chip red badge pulse r pop" style="--i:2">Resumo da opção</span>
+        <p class="stmt r" style="--i:3">Uma ou duas frases que reconhecem a preocupação de todos e mostram por que esta opção a resolve.</p>
+      </div>
+      <div class="args">
+        <div class="card arg r" style="--i:3"><span class="icbox"><svg class="ic"><use href="#i-target"/></svg></span><div><h4>Argumento 1</h4><p>Uma frase de sustentação.</p></div></div>
+        <div class="card arg r" style="--i:4"><span class="icbox"><svg class="ic"><use href="#i-nocopy"/></svg></span><div><h4>Argumento 2</h4><p>Uma frase de sustentação.</p></div></div>
+        <div class="card arg r" style="--i:5"><span class="icbox"><svg class="ic"><use href="#i-shield"/></svg></span><div><h4>Argumento 3</h4><p>Uma frase de sustentação.</p></div></div>
+        <div class="card arg r" style="--i:6"><span class="icbox"><svg class="ic"><use href="#i-full"/></svg></span><div><h4>Argumento 4</h4><p>Uma frase de sustentação.</p></div></div>
+        <div class="card arg r" style="--i:7"><span class="icbox"><svg class="ic"><use href="#i-chart"/></svg></span><div><h4>Argumento 5</h4><p>Uma frase de sustentação.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 PRÓXIMOS PASSOS -->
+<section class="slide" data-name="Próximos passos" aria-label="Próximos passos">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Próximos passos</div>
+    <h2 class="title r" style="--i:1">Três passos <b>até o resultado</b>.</h2>
+    <div class="tl">
+      <svg viewBox="0 0 1144 120" aria-hidden="true">
+        <path class="draw" style="--d:500" pathLength="1" d="M22 60H893" stroke="#101820" stroke-opacity=".35" stroke-width="1.4" fill="none"/>
+        <path class="draw" style="--d:1500;filter:drop-shadow(0 0 6px rgba(213,0,50,.5))" pathLength="1" d="M603 60H893" stroke="#D50032" stroke-width="2" fill="none"/>
+        <path class="r fade" style="--i:14" d="M909 60H1122" stroke="#101820" stroke-opacity=".3" stroke-width="1.4" stroke-dasharray="4 6" fill="none"/>
+        <text class="svgtxt r fade" style="--i:14" x="1122" y="44" text-anchor="end" fill="#6c7073" font-size="12" font-weight="600" letter-spacing="1.4">DEPOIS: PRÓXIMA FASE</text>
+        <g>
+          <circle class="r pop" style="--i:4" cx="22" cy="60" r="8" fill="#fff" stroke="#101820" stroke-width="1.5"/>
+          <circle class="r pop" style="--i:6" cx="312" cy="60" r="8" fill="#fff" stroke="#101820" stroke-width="1.5"/>
+          <circle class="r pop" style="--i:8" cx="603" cy="60" r="8" fill="#fff" stroke="#101820" stroke-width="1.5"/>
+          <circle class="r pop" style="--i:10;filter:drop-shadow(0 0 8px rgba(213,0,50,.6))" cx="893" cy="60" r="10" fill="#D50032"/>
+        </g>
+      </svg>
+      <div class="steps">
+        <div class="card step r" style="--i:4"><div class="sn">Passo 1</div><span class="icbox"><svg class="ic"><use href="#i-search"/></svg></span><h4>Levantar</h4><p>O que será feito neste passo e com quem.</p></div>
+        <div class="card step r" style="--i:6"><div class="sn">Passo 2</div><span class="icbox"><svg class="ic"><use href="#i-build"/></svg></span><h4>Executar</h4><p>O que será feito neste passo.</p></div>
+        <div class="card step r" style="--i:8"><div class="sn">Passo 3</div><span class="icbox"><svg class="ic"><use href="#i-stamp"/></svg></span><h4>Validar</h4><p>Quem valida e como.</p></div>
+        <div class="card step goal r" style="--i:10"><div class="sn">Resultado</div><span class="icbox"><svg class="ic"><use href="#i-flag"/></svg></span><h4>Meta atingida</h4><p>O resultado esperado ao fim dos três passos.</p></div>
+      </div>
+      <div class="tl-note r fade" style="--i:12;bottom:34px"><svg class="ic" style="width:18px;height:18px"><use href="#i-flag"/></svg>Observação sobre o que vem depois desta fase.</div>
+      <div class="tl-note r fade" style="--i:13"><svg class="ic" style="width:18px;height:18px"><use href="#i-calendar"/></svg>Observação sobre cronograma ou dependências.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 DECISÃO -->
+<section class="slide dec" data-name="Decisão" aria-label="Decisão">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Decisão</div>
+    <h2 class="q r" style="--i:1">Seguimos pela <span class="hl">Opção A</span>: <b>a mensagem final</b>.</h2>
+    <div class="opts">
+      <div class="card opt yes r" style="--i:3">
+        <span class="letter">A</span>
+        <div><h4>Opção A · Resumo</h4><p>O que significa seguir por esta opção.</p><p class="meta"><b>Próximo passo:</b> a primeira ação concreta.</p><p class="meta"><b>Atenção:</b> o principal ponto de cuidado.</p></div>
+      </div>
+      <div class="card opt r" style="--i:4">
+        <span class="letter"><svg class="ic" style="width:44px;height:44px;stroke-width:1"><use href="#i-x"/></svg></span>
+        <div><h4>Opção B · Resumo</h4><p>Por que esta opção foi descartada.</p><p class="meta"><b>Por quê:</b> os principais motivos.</p><p class="meta"><b>E a preocupação:</b> como ela é atendida pela opção A.</p></div>
+      </div>
+    </div>
+    <div class="signature r fade" style="--i:7">Novas formas de viver.</div>
+  </div>
+</section>
+
+<div id="hud">
+  <span id="count" aria-live="polite"></span>
+  <span class="hint" id="hint">F · tela cheia</span>
+  <button id="edit" aria-label="Editar textos deste slide" title="Editar textos deste slide (E)"><svg class="ic"><use href="#i-pencil"/></svg></button>
+  <button id="cancel" aria-label="Cancelar edição" title="Cancelar edição (Esc)" hidden><svg class="ic"><use href="#i-cancel"/></svg></button>
+  <button id="prev" aria-label="Slide anterior"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
+  <button id="next" aria-label="Próximo slide"><svg class="ic"><use href="#i-arrow"/></svg></button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="progress"><i></i></div>
+</div>
+</div>
+
+<script>
+(function(){
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const total = slides.length;
+  const groups = [
+    ['Abertura',[1,2]],['Contexto',[3,4,5,6]],['Dilema',[7]],
+    ['Análise',[8,9,10]],['Recomendação',[11,12]],['Decisão',[13]]
+  ];
+  const logo = '<span class="logo" role="img" aria-label="Opus">Opus<span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>';
+  const bgmark = '<svg class="bgmark" data-gen="1" viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="250" cy="250" r="150"/><circle cx="550" cy="250" r="150"/><circle cx="250" cy="550" r="150"/><circle cx="550" cy="550" r="150"/><circle cx="400" cy="400" r="380" stroke-dasharray="2 9"/><circle cx="400" cy="400" r="300"/><path d="M0 400H800M400 0V800M117 117 683 683M683 117 117 683"/></g></svg>';
+  const pad = n => String(n).padStart(2,'0');
+
+  slides.forEach((s, idx) => {
+    const n = idx + 1;
+    const rail = document.createElement('aside');
+    rail.className = 'rail';
+    rail.dataset.gen = '1';
+    if (s.dataset.cover) {
+      rail.classList.add('coverrail');
+      rail.innerHTML = '<div class="logo-wrap">' + logo + '</div>' +
+        '<div class="meta"><span>Apresentação executiva</span><strong>Mês de AAAA</strong></div>';
+    } else {
+      const g = groups.find(x => x[1].includes(n));
+      rail.innerHTML = '<div class="logo-wrap">' + logo + '</div>' +
+        '<div class="rail-sec"><span class="rail-num r" style="--i:0">' + pad(n) + '</span><span class="rail-rule r fade" style="--i:1"></span><span class="rail-name r" style="--i:1">' + s.dataset.name + '</span></div>' +
+        '<ol class="agenda">' + groups.map(x => '<li' + (x === g ? ' class="on"' : '') + '>' + x[0] + '</li>').join('') + '</ol>' +
+        '<div class="rail-foot">Nome da apresentação</div>';
+    }
+    s.insertBefore(rail, s.firstChild);
+    const main = s.querySelector('.main');
+    main.insertAdjacentHTML('afterbegin', bgmark);
+  });
+
+  let cur = -1;
+  const count = document.getElementById('count');
+  const bar = document.querySelector('#progress i');
+
+  function go(n){
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === cur) return;
+    if (cur >= 0) slides[cur].classList.remove('active');
+    slides[n].classList.add('active');
+    cur = n;
+    count.innerHTML = '<b>' + pad(n + 1) + '</b> / ' + pad(total);
+    bar.style.width = ((n + 1) / total * 100) + '%';
+    try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {}
+  }
+  const next = () => go(cur + 1), prev = () => go(cur - 1);
+
+  function fit(){
+    const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    deck.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  function fullscreen(){
+    if (!document.fullscreenElement) { (document.documentElement.requestFullscreen || function(){}).call(document.documentElement); }
+    else { document.exitFullscreen && document.exitFullscreen(); }
+  }
+
+  /* ---------- edição de textos ---------- */
+  const EDIT_SEL = 'h1,h2,h3,h4,p,li,.eyebrow,.chip,.k,.v,.n,.num,.sn,.cap,.signature,.quote,.tx,.mc.crit>div,.letter,.tl-note,.vs,.dial strong,.dial span,.who2,.bigc';
+  const btnEdit = document.getElementById('edit');
+  const btnCancel = document.getElementById('cancel');
+  const btnPrev = document.getElementById('prev');
+  const btnNext = document.getElementById('next');
+  const hint = document.getElementById('hint');
+  const toastEl = document.getElementById('toast');
+  let editing = false, snapshot = null, fileHandle = null, toastTimer = null;
+
+  function toast(msg, ms){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), ms || 3200);
+  }
+  function editTargets(){
+    const main = slides[cur].querySelector('.main');
+    const all = Array.from(main.querySelectorAll(EDIT_SEL)).filter(el => !el.closest('svg') && !el.closest('[data-gen]'));
+    return all.filter(el => !all.some(o => o !== el && o.contains(el)));
+  }
+  function setEditUI(on){
+    editing = on;
+    deck.classList.toggle('editing', on);
+    btnEdit.classList.toggle('on', on);
+    btnEdit.innerHTML = '<svg class="ic"><use href="#' + (on ? 'i-save' : 'i-pencil') + '"/></svg>';
+    btnEdit.setAttribute('aria-label', on ? 'Salvar alterações' : 'Editar textos deste slide');
+    btnEdit.title = on ? 'Salvar (Ctrl+S)' : 'Editar textos deste slide (E)';
+    btnCancel.hidden = !on;
+    btnPrev.disabled = on; btnNext.disabled = on;
+    hint.textContent = on ? 'Editando · Esc cancela' : 'F · tela cheia';
+  }
+  function startEdit(){
+    const main = slides[cur].querySelector('.main');
+    snapshot = main.innerHTML;
+    editTargets().forEach(el => el.setAttribute('contenteditable', 'true'));
+    setEditUI(true);
+    toast('Clique em um texto para editar. Salve no botão ✓ ou com Ctrl+S.');
+  }
+  function stopEditAttrs(){
+    deck.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+  }
+  function cancelEdit(){
+    const main = slides[cur].querySelector('.main');
+    stopEditAttrs();
+    if (snapshot !== null) main.innerHTML = snapshot;
+    snapshot = null;
+    setEditUI(false);
+    toast('Edição cancelada.');
+  }
+  async function saveEdit(){
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    stopEditAttrs();
+    snapshot = null;
+    setEditUI(false);
+    await persist();
+  }
+  function buildHTML(){
+    const root = document.documentElement.cloneNode(true);
+    root.querySelectorAll('[data-gen]').forEach(n => n.remove());
+    root.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+    root.querySelectorAll('.slide.active').forEach(n => n.classList.remove('active'));
+    const d = root.querySelector('#deck'); d.removeAttribute('style'); d.classList.remove('editing');
+    root.querySelector('#count').innerHTML = '';
+    root.querySelector('#progress i').removeAttribute('style');
+    const t = root.querySelector('#toast'); t.textContent = ''; t.classList.remove('show');
+    return '<!doctype html>\n' + root.outerHTML + '\n';
+  }
+  function idb(mode, fn){
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('apresentacao-edicao', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('kv');
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const tx = req.result.transaction('kv', mode);
+        const r = fn(tx.objectStore('kv'));
+        tx.oncomplete = () => resolve(r && r.result);
+        tx.onerror = () => reject(tx.error);
+      };
+    });
+  }
+  const fileName = decodeURIComponent((location.pathname.split('/').pop()) || 'modelo-referencia.html');
+  async function getHandle(){
+    if (!fileHandle) { try { fileHandle = await idb('readonly', s => s.get('handle')); } catch (e) {} }
+    if (fileHandle) {
+      try {
+        let p = await fileHandle.queryPermission({mode: 'readwrite'});
+        if (p !== 'granted') p = await fileHandle.requestPermission({mode: 'readwrite'});
+        if (p === 'granted') return fileHandle;
+      } catch (e) {}
+      fileHandle = null;
+    }
+    toast('Selecione o arquivo da apresentação (' + fileName + ') para substituí-lo.', 5000);
+    fileHandle = await window.showSaveFilePicker({
+      suggestedName: fileName,
+      types: [{description: 'Apresentação HTML', accept: {'text/html': ['.html']}}]
+    });
+    try { await idb('readwrite', s => s.put(fileHandle, 'handle')); } catch (e) {}
+    return fileHandle;
+  }
+  async function persist(){
+    const html = buildHTML();
+    if (window.showSaveFilePicker) {
+      try {
+        const h = await getHandle();
+        const w = await h.createWritable();
+        await w.write(html);
+        await w.close();
+        toast('Alterações salvas em ' + h.name + '.');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') { toast('Salvamento cancelado. As alterações continuam na tela; clique no lápis e salve de novo.', 5000); return; }
+      }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'}));
+    a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('Este navegador não grava direto no arquivo: a versão editada foi baixada. Substitua o arquivo original por ela.', 6500);
+  }
+  btnEdit.addEventListener('click', e => { e.stopPropagation(); editing ? saveEdit() : startEdit(); });
+  btnCancel.addEventListener('click', e => { e.stopPropagation(); cancelEdit(); });
+  deck.addEventListener('paste', e => {
+    if (!editing) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (editing) {
+      if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveEdit(); }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': e.preventDefault(); prev(); break;
+      case 'Home': go(0); break;
+      case 'End': go(total - 1); break;
+      case 'f': case 'F': fullscreen(); break;
+      case 'e': case 'E': startEdit(); break;
+    }
+  });
+  btnNext.addEventListener('click', e => { e.stopPropagation(); next(); });
+  btnPrev.addEventListener('click', e => { e.stopPropagation(); prev(); });
+  deck.addEventListener('click', e => {
+    if (editing || e.target.closest('button, a, #hud')) return;
+    const r = deck.getBoundingClientRect();
+    ((e.clientX - r.left) / r.width < 0.22) ? prev() : next();
+  });
+  let tx = null;
+  deck.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  deck.addEventListener('touchend', e => {
+    if (tx === null || editing) { tx = null; return; }
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    tx = null;
+  });
+
+  window.addEventListener('resize', fit);
+  fit();
+  const start = parseInt((location.hash || '').replace('#', ''), 10);
+  go(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>

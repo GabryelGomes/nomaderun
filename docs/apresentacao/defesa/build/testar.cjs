@@ -1,0 +1,32 @@
+// Testa navegação, edição e animações ao vivo do deck. Uso: node build/testar.cjs <deck.html>
+const path = require('node:path');
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+  const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const url = 'file://' + path.resolve(process.argv[2]);
+  await p.goto(url + '#14', { waitUntil: 'load' });
+  const cnt = () => p.$eval('#count', e => e.textContent);
+  const r = {};
+  r.hash14 = await cnt();
+  await p.waitForTimeout(3500);
+  r.km1 = await p.$eval('.t-run [data-v=km]', e => e.textContent);
+  await p.waitForTimeout(2000);
+  r.km2 = await p.$eval('.t-run [data-v=km]', e => e.textContent);
+  await p.keyboard.press('ArrowRight'); r.right = await cnt();
+  await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); r.left2 = await cnt();
+  await p.keyboard.press('End'); r.end = await cnt();
+  await p.keyboard.press('Home'); r.home = await cnt();
+  await p.keyboard.press('Space'); r.space = await cnt();
+  r.hashNow = await p.evaluate(() => location.hash);
+  await p.mouse.click(1200, 400); r.clickRight = await cnt();
+  await p.mouse.click(150, 400); r.clickLeft = await cnt();
+  await p.keyboard.press('e');
+  r.editables = await p.$$eval('[contenteditable=true]', a => a.length);
+  await p.keyboard.press('Escape');
+  r.afterEsc = await p.$$eval('[contenteditable=true]', a => a.length);
+  r.scale = await p.$eval('#deck', e => e.style.transform);
+  console.log(JSON.stringify(r), errs.length ? 'ERROS ' + errs.join(' | ') : 'sem erros');
+  await b.close();
+})();

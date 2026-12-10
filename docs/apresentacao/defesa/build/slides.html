@@ -1,0 +1,714 @@
+<!-- 01 CAPA -->
+<section class="slide cover" data-name="Abertura" data-cover="1" aria-label="Capa">
+  <div class="main dark">
+    <div class="mapbg" aria-hidden="true"></div>
+    <div class="cover-text">
+      <div class="eyebrow r" style="--i:0"><span class="dot"></span>Projeto de Desenvolvimento de Software</div>
+      <h1 class="r" style="--i:1">NOMADE <b>RUN</b></h1>
+      <h2 class="r" style="--i:2">Aplicativo móvel de corrida com disputa de território sobre o mapa real da cidade</h2>
+      <div class="credits r" style="--i:3">
+        <div><div class="k">Autores</div><div class="v">Gabryel Gomes Bahmad Camapum<br>Mateus Augusto de Faria Brito</div></div>
+        <div><div class="k">Orientadora</div><div class="v">Profa. Dianne Dias Silva</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PROBLEMA -->
+<section class="slide" data-name="Problema" aria-label="Problema">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Problema</div>
+    <h2 class="title r" style="--i:1">Correr faz bem, mas <b>a motivação some</b> em poucas semanas</h2>
+    <div class="prob">
+      <div class="card bignum r" style="--i:2">
+        <div class="k">Inatividade física</div>
+        <strong>27,5<small>%</small></strong>
+        <p>dos adultos no mundo não chegam aos 150 minutos semanais de atividade recomendados pela OMS.</p>
+        <div class="cite">Guthold et al. (2018) · WHO (2020)</div>
+      </div>
+      <div class="pstack">
+        <div class="card pitem r" style="--i:3">
+          <div class="num">+25<small>% de passos</small></div>
+          <div><h4>Jogo no mapa real faz as pessoas andarem</h4><p>Usuários do Pokémon GO aumentaram os passos diários após instalar o jogo.</p></div>
+        </div>
+        <div class="card pitem r" style="--i:4">
+          <div class="num">6<small>semanas</small></div>
+          <div><h4>…mas o efeito passa</h4><p>O ganho de 955 passos por dia da 1ª semana desapareceu em seis semanas.</p></div>
+        </div>
+        <div class="card pitem r" style="--i:5">
+          <div class="num"><svg class="ic" style="width:38px;height:38px;stroke-width:1.2"><use href="#i-chart"/></svg><small>só números</small></div>
+          <div><h4>Apps de corrida só medem</h4><p>Distância e ritmo dão poucos motivos para voltar a correr no dia seguinte.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="src">Fontes: Guthold et al. (2018); WHO (2020); Althoff et al. (2016); Howe et al. (2016).</div>
+  </div>
+</section>
+
+<!-- 03 JUSTIFICATIVA -->
+<section class="slide" data-name="Justificativa" aria-label="Justificativa">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Justificativa</div>
+    <h2 class="title r" style="--i:1">Competir motiva, se a disputa for <b>justa</b> e <span class="hl">à prova de trapaça</span></h2>
+    <div class="duo">
+      <div class="card face r" style="--i:2">
+        <div class="who2"><span class="icbox"><svg class="ic"><use href="#i-scale"/></svg></span><span class="k">Desafio 1 · Justiça</span></div>
+        <h3>Pontuar por distância favorece quem já corre muito ou rápido. O iniciante desiste.</h3>
+        <div class="ans"><span class="st best"><svg><use href="#i-check"/></svg></span><p><b>Esforço relativo:</b> o ponto compara a corrida com o ritmo habitual de cada pessoa. Correr no próprio limite vale o mesmo para todos.</p></div>
+      </div>
+      <div class="card face r" style="--i:3">
+        <div class="who2"><span class="icbox"><svg class="ic"><use href="#i-shield"/></svg></span><span class="k">Desafio 2 · Confiança</span></div>
+        <h3>Disputa por território estimula fraude: bicicleta, carro ou GPS simulado.</h3>
+        <div class="ans"><span class="st best"><svg><use href="#i-check"/></svg></span><p><b>Servidor autoritativo:</b> o aparelho só estima; os pontos oficiais são recalculados no servidor, com antifraude.</p></div>
+      </div>
+      <div class="vs r pop" style="--i:4">+</div>
+    </div>
+    <div class="card sdt r" style="--i:5">
+      <span class="icbox acc"><svg class="ic"><use href="#i-people"/></svg></span>
+      <p>Base teórica: a gamificação funciona quando atende a <b>competência, autonomia e vínculo social</b>. Por isso o progresso individual vira uma meta coletiva, visível no mapa.</p>
+    </div>
+    <div class="src">Fontes: Deterding et al. (2011); Ryan e Deci (2000); Sailer et al. (2017); Hamari et al. (2014).</div>
+  </div>
+</section>
+
+<!-- 04 OBJETIVOS -->
+<section class="slide" data-name="Objetivos" aria-label="Objetivos">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Objetivos</div>
+    <h2 class="title r" style="--i:1">Unir o registro da corrida a um <b>jogo de território</b> entre equipes</h2>
+    <div class="card goal key r" style="--i:2">
+      <span class="icbox acc"><svg class="ic"><use href="#i-target"/></svg></span>
+      <div><div class="k">Objetivo geral</div><h3>Desenvolver e validar o NOMADE RUN, um app em que <b>cada metro corrido</b> dentro de uma zona gera pontos para a equipe e <b>disputa o domínio</b> do mapa real.</h3></div>
+    </div>
+    <div class="spec">
+      <div class="card r" style="--i:3"><span class="n">01</span><h4>Levantar e priorizar requisitos</h4><p>ERS com 61 requisitos priorizados pela técnica MoSCoW.</p></div>
+      <div class="card r" style="--i:4"><span class="n">02</span><h4>Construir app e servidor</h4><p>App móvel com gravação sem internet e servidor dono das regras.</p></div>
+      <div class="card r" style="--i:5"><span class="n">03</span><h4>Tornar a disputa justa e segura</h4><p>Pontuação por esforço relativo e antifraude no servidor.</p></div>
+      <div class="card r" style="--i:6"><span class="n">04</span><h4>Verificar e validar</h4><p>Testes automatizados em todos os níveis e protocolo de usabilidade (SUS).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 TRABALHOS RELACIONADOS -->
+<section class="slide" data-name="Trabalhos relacionados" aria-label="Trabalhos relacionados">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Trabalhos relacionados</div>
+    <h2 class="title r" style="--i:1">Nenhum concorrente pontua por <b>esforço relativo</b></h2>
+    <div class="matrix r" style="--i:2">
+      <div class="hlrow"></div>
+      <div class="mh">Produto</div><div class="mh">Registro esportivo</div><div class="mh">Território no mapa</div><div class="mh">Equipes</div><div class="mh">Esforço relativo</div><div class="mh">Antifraude</div>
+
+      <div class="mc name">Strava<span>registro esportivo</span></div>
+      <div class="mc"><span class="st ok"><svg><use href="#i-check"/></svg></span></div>
+      <div class="mc"><span class="st no"><svg><use href="#i-x"/></svg></span><small>segmentos</small></div>
+      <div class="mc"><span class="st warn"><svg><use href="#i-check"/></svg></span><small>clubes</small></div>
+      <div class="mc"><span class="st no"><svg><use href="#i-x"/></svg></span></div>
+      <div class="mc"><span class="st ok"><svg><use href="#i-check"/></svg></span></div>
+
+      <div class="mc name">Pokémon GO<span>jogo de localização</span></div>
+      <div class="mc"><span class="st no"><svg><use href="#i-x"/></svg></span></div>
+      <div class="mc"><span class="st warn"><svg><use href="#i-check"/></svg></span><small>pontos fixos</small></div>
+      <div class="mc"><span class="st ok"><svg><use href="#i-check"/></svg></span></div>
+      <div class="mc"><span class="st no"><svg><use href="#i-x"/></svg></span></div>
+      <div class="mc"><span class="st ok"><svg><use href="#i-check"/></svg></span></div>
+
+      <div class="mc name">Turf / Run An Empire<span>território por corrida</span></div>
+      <div class="mc"><span class="st warn"><svg><use href="#i-check"/></svg></span><small>parcial</small></div>
+      <div class="mc"><span class="st ok"><svg><use href="#i-check"/></svg></span></div>
+      <div class="mc"><span class="st warn"><svg><use href="#i-check"/></svg></span><small>parcial</small></div>
+      <div class="mc"><span class="st no"><svg><use href="#i-x"/></svg></span></div>
+      <div class="mc"><span class="st warn"><svg><use href="#i-check"/></svg></span><small>parcial</small></div>
+
+      <div class="mc name">INTVL<span>território por corrida</span></div>
+      <div class="mc"><span class="st ok"><svg><use href="#i-check"/></svg></span></div>
+      <div class="mc"><span class="st ok"><svg><use href="#i-check"/></svg></span><small>área fechada</small></div>
+      <div class="mc"><span class="st warn"><svg><use href="#i-check"/></svg></span><small>clubes</small></div>
+      <div class="mc"><span class="st no"><svg><use href="#i-x"/></svg></span></div>
+      <div class="mc"><span class="st warn"><svg><use href="#i-check"/></svg></span><small>parcial</small></div>
+
+      <div class="mc name us">NOMADE RUN<span>esta proposta</span></div>
+      <div class="mc us"><span class="st ok"><svg><use href="#i-check"/></svg></span></div>
+      <div class="mc us"><span class="st ok"><svg><use href="#i-check"/></svg></span><small>zonas H3</small></div>
+      <div class="mc us"><span class="st ok"><svg><use href="#i-check"/></svg></span><small>4 equipes e crews</small></div>
+      <div class="mc us"><span class="st best"><svg><use href="#i-check"/></svg></span><small>diferencial</small></div>
+      <div class="mc us"><span class="st best"><svg><use href="#i-check"/></svg></span><small>no servidor</small></div>
+    </div>
+    <div class="legend r fade" style="--i:4">
+      <span><i class="st ok"><svg><use href="#i-check"/></svg></i>Tem</span>
+      <span><i class="st warn"><svg><use href="#i-check"/></svg></i>Parcial</span>
+      <span><i class="st no"><svg><use href="#i-x"/></svg></i>Não tem</span>
+      <span><i class="st best"><svg><use href="#i-check"/></svg></i>Diferencial da proposta</span>
+    </div>
+    <div class="src">Fonte: Tabela 1 do artigo, segundo as funções declaradas por cada produto.</div>
+  </div>
+</section>
+
+<!-- 06 REQUISITOS E ESCOPO -->
+<section class="slide" data-name="Requisitos e escopo" aria-label="Requisitos e escopo">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Requisitos e escopo</div>
+    <h2 class="title r" style="--i:1"><b>61 requisitos</b> priorizados para caber no MVP</h2>
+    <div class="req">
+      <div>
+        <div class="counts">
+          <div class="card r" style="--i:2"><strong>27</strong><span>funcionais (RF)</span></div>
+          <div class="card r" style="--i:3"><strong>15</strong><span>não funcionais (RNF)</span></div>
+          <div class="card r" style="--i:4"><strong>19</strong><span>regras de negócio (RN)</span></div>
+        </div>
+        <div class="card moscow r" style="--i:5">
+          <div class="k">Priorização MoSCoW</div>
+          <div class="bar">
+            <i style="width:41%;background:var(--acc);--i:0"></i>
+            <i style="width:39.3%;background:#d7d9d9;--i:1"></i>
+            <i style="width:16.4%;background:#7d8184;--i:2"></i>
+            <i style="width:3.3%;background:#3a3d44;--i:3"></i>
+          </div>
+          <div class="barlegend">
+            <div><b>25</b><em style="background:var(--acc)"></em>P0 obrigatórios</div>
+            <div><b>24</b><em style="background:#d7d9d9"></em>P1 importantes</div>
+            <div><b>10</b><em style="background:#7d8184"></em>P2 desejáveis</div>
+            <div><b>2</b><em style="background:#3a3d44"></em>fora do MVP</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="rflist">
+          <div class="card rf r" style="--i:3"><span class="icbox acc"><svg class="ic"><use href="#i-route"/></svg></span><div><h4>Registrar a corrida</h4><p>GPS, mesmo sem internet (RF-004/005)</p></div></div>
+          <div class="card rf r" style="--i:4"><span class="icbox"><svg class="ic"><use href="#i-grid"/></svg></span><div><h4>Mapa de território</h4><p>Zonas dominadas por equipe (RF-007)</p></div></div>
+          <div class="card rf r" style="--i:5"><span class="icbox"><svg class="ic"><use href="#i-flag"/></svg></span><div><h4>Conquistar e defender</h4><p>Ataque, defesa e alerta (RF-008/009/010)</p></div></div>
+          <div class="card rf r" style="--i:6"><span class="icbox"><svg class="ic"><use href="#i-people"/></svg></span><div><h4>Equipes e crews</h4><p>Escolha de facção e grupos (RF-003/011)</p></div></div>
+          <div class="card rf r" style="--i:7"><span class="icbox"><svg class="ic"><use href="#i-target"/></svg></span><div><h4>Modos de jogo</h4><p>Arena, Fuga, Caça, Raid, Liga</p></div></div>
+          <div class="card rf r" style="--i:8"><span class="icbox"><svg class="ic"><use href="#i-shield"/></svg></span><div><h4>Corrida Segura</h4><p>Compartilhar ao vivo e alerta de parada (RF-024)</p></div></div>
+        </div>
+        <div class="rnf r fade" style="--i:9">
+          <div class="k">Não funcionais em destaque</div>
+          <div class="chips"><span class="chip">Funciona sem internet</span><span class="chip">Segurança por linha (RLS)</span><span class="chip">LGPD</span><span class="chip">Acessibilidade</span><span class="chip">Zonas em menos de 150 ms</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="src">Fonte: Especificação de Requisitos de Software (ERS) do NOMADE RUN. Lista completa dos RF no apêndice.</div>
+  </div>
+</section>
+
+<!-- 07 PROCESSO -->
+<section class="slide" data-name="Processo" aria-label="Processo de desenvolvimento">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Processo de desenvolvimento</div>
+    <h2 class="title r" style="--i:1">Nove fases curtas, cada uma fechada só com <b>todos os testes passando</b></h2>
+    <div class="proc">
+      <svg viewBox="0 0 1144 620" aria-hidden="true">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c7073"/></marker></defs>
+        <!-- ciclo de cada fase -->
+        <text class="lbl" x="0" y="24">Ciclo de cada fase</text>
+        <circle cx="210" cy="190" r="118" fill="none" stroke="rgba(11,12,16,.12)" stroke-width="1.5"/>
+        <path class="draw" pathLength="1" d="M210 72 A118 118 0 1 1 209.9 72" fill="none" stroke="#FF6A13" stroke-width="2.5" stroke-linecap="round" style="--d:300"/>
+        <g class="r pop" style="--i:2"><circle cx="210" cy="72" r="11" fill="#fff" stroke="#0B0C10" stroke-width="1.5"/><text class="lbl-big" x="236" y="42">Planejar</text><text class="lbl-soft" x="236" y="61">quadro Kanban</text></g>
+        <g class="r pop" style="--i:3"><circle cx="328" cy="190" r="11" fill="#fff" stroke="#0B0C10" stroke-width="1.5"/><text class="lbl-big" x="352" y="186">Implementar</text><text class="lbl-soft" x="352" y="206">frentes paralelas</text></g>
+        <g class="r pop" style="--i:4"><circle cx="210" cy="308" r="13" fill="#FF6A13"/><path d="m204 308 4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text class="lbl-big" x="236" y="326">Verificar</text><text class="lbl-soft" x="236" y="346">portão de qualidade</text></g>
+        <g class="r pop" style="--i:5"><circle cx="92" cy="190" r="11" fill="#fff" stroke="#0B0C10" stroke-width="1.5"/><text class="lbl-big" x="68" y="160" text-anchor="end">Registrar</text><text class="lbl-soft" x="68" y="180" text-anchor="end">progresso e</text><text class="lbl-soft" x="68" y="198" text-anchor="end">decisões</text></g>
+        <!-- linha do tempo -->
+        <text class="lbl" x="0" y="438">Sequência de fases</text>
+        <line x1="20" y1="500" x2="800" y2="500" stroke="rgba(11,12,16,.14)" stroke-width="2"/>
+        <line class="draw" pathLength="1" x1="20" y1="500" x2="800" y2="500" stroke="#0B0C10" stroke-width="2" style="--d:600"/>
+        <g font-family="Inter" font-size="13" fill="#4a5057" text-anchor="middle">
+          <g class="r pop" style="--i:5"><circle cx="20" cy="500" r="8" fill="#0B0C10"/><text x="20" y="530" font-weight="600" fill="#0B0C10">F0</text><text x="20" y="548">análise</text></g>
+          <g class="r pop" style="--i:6"><circle cx="117" cy="500" r="8" fill="#0B0C10"/><text x="117" y="530" font-weight="600" fill="#0B0C10">F1</text><text x="117" y="548">banco e</text><text x="117" y="564">login</text></g>
+          <g class="r pop" style="--i:7"><circle cx="215" cy="500" r="8" fill="#0B0C10"/><text x="215" y="530" font-weight="600" fill="#0B0C10">F2</text><text x="215" y="548">corrida</text><text x="215" y="564">com GPS</text></g>
+          <g class="r pop" style="--i:8"><circle cx="312" cy="500" r="8" fill="#0B0C10"/><text x="312" y="530" font-weight="600" fill="#0B0C10">F3</text><text x="312" y="548">jogo e</text><text x="312" y="564">social</text></g>
+          <g class="r pop" style="--i:9"><circle cx="410" cy="500" r="8" fill="#0B0C10"/><text x="410" y="530" font-weight="600" fill="#0B0C10">F4</text><text x="410" y="548">qualidade e</text><text x="410" y="564">segurança</text></g>
+          <g class="r pop" style="--i:10"><circle cx="507" cy="500" r="10" fill="#FF6A13"/><text x="507" y="530" font-weight="600" fill="#0B0C10">F5</text><text x="507" y="548">entrega</text><text x="507" y="564">do MVP</text></g>
+          <g class="r pop" style="--i:11"><circle cx="605" cy="500" r="8" fill="#fff" stroke="#0B0C10" stroke-width="2"/><text x="605" y="530" font-weight="600" fill="#0B0C10">F6</text><text x="605" y="548">interface</text><text x="605" y="564">móvel</text></g>
+          <g class="r pop" style="--i:12"><circle cx="702" cy="500" r="8" fill="#fff" stroke="#0B0C10" stroke-width="2"/><text x="702" y="530" font-weight="600" fill="#0B0C10">F7</text><text x="702" y="548">reformulação</text><text x="702" y="564">do jogo</text></g>
+          <g class="r pop" style="--i:13"><circle cx="800" cy="500" r="8" fill="#fff" stroke="#0B0C10" stroke-width="2"/><text x="800" y="530" font-weight="600" fill="#0B0C10">F8</text><text x="800" y="548">finalização</text></g>
+        </g>
+        <path d="M20 472V462H507V472" fill="none" stroke="#FF6A13" stroke-width="1.5"/>
+        <text x="263" y="454" text-anchor="middle" class="lbl" style="fill:#FF6A13">MVP</text>
+        <path d="M605 472V462H800V472" fill="none" stroke="#6c7073" stroke-width="1.5"/>
+        <text x="702" y="454" text-anchor="middle" class="lbl">Evolução</text>
+      </svg>
+      <div class="procnums">
+        <div class="card r" style="--i:4"><strong>101</strong><span>decisões técnicas registradas, com contexto e justificativa</span></div>
+        <div class="card r" style="--i:5"><strong>69</strong><span>execuções de integração contínua (out–nov/2026)</span></div>
+        <div class="card r" style="--i:6"><strong>Git</strong><span>pull requests revisados e GitHub Actions a cada envio</span></div>
+      </div>
+    </div>
+    <div class="src">Ciclo iterativo e incremental (Sommerville, 2019; Pressman e Maxim, 2021) com quadro Kanban (Anderson, 2010).</div>
+  </div>
+</section>
+
+<!-- 08 ARQUITETURA -->
+<section class="slide" data-name="Arquitetura" aria-label="Arquitetura">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Arquitetura</div>
+    <h2 class="title r" style="--i:1">O <b>servidor é o juiz</b>: as mesmas regras rodam no app e na nuvem</h2>
+    <div class="arch">
+      <svg viewBox="0 0 1144 600" aria-hidden="true">
+        <defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B1B3B3"/></marker>
+        <marker id="arh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF6A13"/></marker></defs>
+        <path class="draw" pathLength="1" d="M300 110 C380 110 400 92 480 92" fill="none" stroke="#FF6A13" stroke-width="2" marker-end="url(#arh)" style="--d:500"/>
+        <text class="wire hot" x="318" y="84">lotes assinados</text>
+        <path class="draw" pathLength="1" d="M300 250 C390 250 400 330 480 330" fill="none" stroke="#B1B3B3" stroke-width="1.5" marker-end="url(#arw)" style="--d:700"/>
+        <text class="wire" x="318" y="236">consultas com JWT</text>
+        <path class="draw" pathLength="1" d="M300 470 C390 470 400 330 480 345" fill="none" stroke="#B1B3B3" stroke-width="1.5" stroke-dasharray="4 5" style="--d:800"/>
+        <path class="draw" pathLength="1" d="M660 190 L660 262" fill="none" stroke="#FF6A13" stroke-width="2" marker-end="url(#arh)" style="--d:900"/>
+        <text class="wire hot" x="672" y="232">resultado oficial</text>
+        <path d="M150 300 C150 520 560 560 800 470" fill="none" stroke="rgba(255,106,19,.45)" stroke-width="1.5" stroke-dasharray="3 6"/>
+      </svg>
+      <div class="card node r" style="--i:2;left:0;top:30px;width:300px">
+        <h4><svg class="ic"><use href="#i-panel"/></svg>App móvel</h4>
+        <p>Expo SDK 57 · React Native · TypeScript</p>
+        <ul><li>Telas, mapa e navegação</li><li class="hot">Fila local SQLite (sem internet)</li><li class="hot">Assinatura HMAC por aparelho</li><li>Pontos provisórios na tela</li></ul>
+      </div>
+      <div class="card node r" style="--i:3;left:0;top:410px;width:300px">
+        <h4><svg class="ic"><use href="#i-search"/></svg>Painel de moderação</h4>
+        <p>O próprio app no navegador, em rota restrita ao papel de moderador.</p>
+      </div>
+      <div class="zone r fade" style="--i:2;left:440px;top:20px;width:704px;height:440px"><span>Supabase (nuvem)</span></div>
+      <div class="card node key r" style="--i:4;left:480px;top:50px;width:360px">
+        <h4><svg class="ic"><use href="#i-gen"/></svg>Edge Functions (Deno)</h4>
+        <ul><li>Recebe e confere os lotes de GPS</li><li class="hot">Antifraude e pontos oficiais</li><li>Exportar e excluir conta (LGPD)</li></ul>
+      </div>
+      <div class="card node r" style="--i:5;left:480px;top:272px;width:360px">
+        <h4><svg class="ic"><use href="#i-db"/></svg>PostgreSQL + PostGIS</h4>
+        <ul><li>58 tabelas, zonas hexagonais H3</li><li class="hot">Segurança por linha em todas</li><li>Gatilhos e funções SQL testados</li></ul>
+      </div>
+      <div class="card node r" style="--i:6;left:876px;top:50px;width:236px">
+        <h4><svg class="ic"><use href="#i-lock"/></svg>Auth</h4>
+        <p>Cadastro, login e papéis (JWT).</p>
+      </div>
+      <div class="card node r" style="--i:7;left:876px;top:272px;width:236px">
+        <h4><svg class="ic"><use href="#i-people"/></svg>Realtime</h4>
+        <p>Mapa e alertas de invasão atualizados.</p>
+      </div>
+      <div class="card node key r" style="--i:8;left:560px;top:488px;width:552px;padding:14px 20px">
+        <h4><svg class="ic"><use href="#i-layers"/></svg>Módulo de domínio: um só código de regras</h4>
+        <p>Sem tela, banco ou rede. Roda no app (prévia) e nas Edge Functions (oficial).</p>
+      </div>
+    </div>
+    <div class="src">Fonte: Figura 2 do artigo e repositório do projeto.</div>
+  </div>
+</section>
+
+<!-- 09 STACK -->
+<section class="slide" data-name="Stack" aria-label="Tecnologias">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Stack</div>
+    <h2 class="title r" style="--i:1">Ferramentas escolhidas pelo que o projeto <b>precisava</b></h2>
+    <div class="stack4">
+      <div class="card layer r" style="--i:2"><div class="k"><svg class="ic"><use href="#i-panel"/></svg>App</div><h3>Um código, três telas</h3>
+        <div class="tool"><b>React Native + Expo</b><span>Android, iOS e web a partir do mesmo código.</span></div>
+        <div class="tool"><b>TypeScript</b><span>Tipos compartilhados entre app e servidor.</span></div>
+        <div class="tool"><b>Expo Router</b><span>Navegação por arquivos.</span></div>
+        <div class="tool"><b>Reanimated</b><span>Animações fluidas no aparelho.</span></div>
+      </div>
+      <div class="card layer r" style="--i:3"><div class="k"><svg class="ic"><use href="#i-route"/></svg>Mapa e GPS</div><h3>Posição confiável</h3>
+        <div class="tool"><b>expo-location</b><span>GPS em primeiro e segundo plano.</span></div>
+        <div class="tool"><b>expo-sqlite</b><span>Fila local: nada se perde sem sinal.</span></div>
+        <div class="tool"><b>H3</b><span>Grade hexagonal global para as zonas.</span></div>
+        <div class="tool"><b>react-native-maps</b><span>Mapa real com regiões suavizadas.</span></div>
+      </div>
+      <div class="card layer r" style="--i:4"><div class="k"><svg class="ic"><use href="#i-db"/></svg>Servidor</div><h3>Backend gerenciado</h3>
+        <div class="tool"><b>Supabase</b><span>Postgres, Auth, Realtime e funções no mesmo lugar.</span></div>
+        <div class="tool"><b>PostGIS</b><span>Consultas geográficas das zonas.</span></div>
+        <div class="tool"><b>Edge Functions (Deno)</b><span>Regras oficiais e antifraude.</span></div>
+        <div class="tool"><b>RLS</b><span>Cada pessoa só acessa o que é seu.</span></div>
+      </div>
+      <div class="card layer r" style="--i:5"><div class="k"><svg class="ic"><use href="#i-check"/></svg>Qualidade</div><h3>Verificação automática</h3>
+        <div class="tool"><b>Jest + fast-check</b><span>Testes unitários e de propriedade.</span></div>
+        <div class="tool"><b>pgTAP</b><span>Testes do banco e das políticas.</span></div>
+        <div class="tool"><b>Playwright</b><span>Fluxo completo e acessibilidade.</span></div>
+        <div class="tool"><b>GitHub Actions</b><span>Tudo roda a cada envio de código.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 DER -->
+<section class="slide" data-name="Modelagem de dados" aria-label="Modelo de dados">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Modelagem · DER simplificado</div>
+    <h2 class="title r" style="--i:1">A corrida liga a pessoa às <b>zonas</b> que ela disputa</h2>
+    <div class="der">
+      <svg viewBox="0 0 1144 610" aria-hidden="true">
+        <g fill="none" stroke="#9a9d9f" stroke-width="1.5">
+          <path d="M232 92H300"/><path d="M116 182V300"/><path d="M232 360H300"/><path d="M532 360H612"/><path d="M416 452V500"/><path d="M844 360H912"/><path d="M728 300V182"/><path d="M844 92H912"/><path d="M116 420V470"/>
+        </g>
+        <g fill="#0B0C10" font-family="Inter" font-size="12" font-weight="600">
+          <text x="240" y="84">1</text><text x="286" y="84">N</text>
+          <text x="124" y="200">1</text><text x="124" y="292">N</text>
+          <text x="240" y="352">1</text><text x="286" y="352">N</text>
+          <text x="540" y="352">1</text><text x="598" y="352">N</text>
+          <text x="424" y="470">1</text><text x="424" y="494">N</text>
+          <text x="852" y="352">N</text><text x="898" y="352">1</text>
+          <text x="736" y="290">1</text><text x="736" y="200">N</text>
+          <text x="852" y="84">N</text><text x="898" y="84">1</text>
+          <text x="124" y="438">1</text><text x="124" y="464">N</text>
+        </g>
+      </svg>
+      <div class="card ent core r" style="--i:2;left:0;top:20px"><header>profiles<small>pessoa</small></header><ul><li><i class="pk">PK</i>id</li><li><i></i>username</li><li><i></i>faction</li><li><i></i>city</li><li><i></i>xp · streak</li></ul></div>
+      <div class="card ent r" style="--i:3;left:300px;top:20px"><header>devices<small>aparelho</small></header><ul><li><i class="pk">PK</i>id</li><li><i>FK</i>user_id</li><li><i></i>chave HMAC</li></ul></div>
+      <div class="card ent r" style="--i:4;left:0;top:300px"><header>crew_members<small>vínculo</small></header><ul><li><i class="pk">PK</i>user_id</li><li><i>FK</i>crew_id</li></ul></div>
+      <div class="card ent r" style="--i:5;left:0;top:470px"><header>crews<small>grupo</small></header><ul><li><i class="pk">PK</i>id</li><li><i></i>name · faction</li><li><i>FK</i>leader_id</li></ul></div>
+      <div class="card ent core r" style="--i:6;left:300px;top:270px"><header>activities<small>corrida</small></header><ul><li><i class="pk">PK</i>id</li><li><i>FK</i>user_id · device_id</li><li><i></i>mission (livre/fuga/caça)</li><li><i></i>meters · rp_total</li><li><i></i>status</li></ul></div>
+      <div class="card ent r" style="--i:7;left:300px;top:500px"><header>activity_points<small>GPS</small></header><ul><li><i class="pk">PK</i>activity_id + seq</li><li><i></i>lat · lng · accuracy</li></ul></div>
+      <div class="card ent r" style="--i:8;left:612px;top:300px"><header>activity_zones<small>pontos</small></header><ul><li><i class="pk">PK</i>activity_id + zone_id</li><li><i></i>faction · meters</li><li><i></i>rp</li></ul></div>
+      <div class="card ent core r" style="--i:9;left:912px;top:270px"><header>zones<small>território</small></header><ul><li><i class="pk">PK</i>id (H3)</li><li><i></i>geom (PostGIS)</li><li><i></i>influence por equipe</li><li><i></i>owner · shield</li></ul></div>
+      <div class="card ent r" style="--i:10;left:612px;top:40px"><header>zone_events<small>histórico</small></header><ul><li><i>FK</i>zone_id</li><li><i>FK</i>activity_id</li><li><i></i>faction</li></ul></div>
+      <div class="card ent r" style="--i:11;left:912px;top:40px"><header>seasons<small>temporada</small></header><ul><li><i class="pk">PK</i>id (AAAA-MM)</li><li><i></i>starts_at · ends_at</li></ul></div>
+    </div>
+    <div class="src">10 das 58 tabelas do banco (32 migrações, segurança por linha em todas). DER completo por domínio no apêndice.</div>
+  </div>
+</section>
+
+<!-- 11 FLUXO DA CORRIDA -->
+<section class="slide" data-name="Fluxo da corrida" aria-label="Fluxo da corrida">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Modelagem · Diagrama de sequência</div>
+    <h2 class="title r" style="--i:1">O ponto só vale <b>depois que o servidor confere</b></h2>
+    <div class="seqd">
+      <svg viewBox="0 0 740 610" aria-hidden="true">
+        <defs><marker id="sq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+        <marker id="sqh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF6A13"/></marker></defs>
+        <g text-anchor="middle">
+          <rect x="10" y="0" width="140" height="40" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(177,179,179,.3)"/><text class="lane" x="80" y="25">Corredor</text>
+          <rect x="200" y="0" width="140" height="40" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(177,179,179,.3)"/><text class="lane" x="270" y="25">App</text>
+          <rect x="390" y="0" width="150" height="40" rx="10" fill="rgba(255,106,19,.16)" stroke="#FF6A13"/><text class="lane" x="465" y="25">Edge Functions</text>
+          <rect x="590" y="0" width="140" height="40" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(177,179,179,.3)"/><text class="lane" x="660" y="25">Banco</text>
+        </g>
+        <g stroke="rgba(177,179,179,.3)" stroke-dasharray="3 5"><path d="M80 40V600"/><path d="M270 40V600"/><path d="M465 40V600"/><path d="M660 40V600"/></g>
+        <g fill="none" stroke-width="1.6">
+          <path class="draw" pathLength="1" d="M80 84H262" stroke="#fff" marker-end="url(#sq)" style="--d:300"/>
+          <path class="draw" pathLength="1" d="M270 140C320 140 320 172 278 172" stroke="#fff" marker-end="url(#sq)" style="--d:450"/>
+          <path class="draw" pathLength="1" d="M270 228H457" stroke="#FF6A13" marker-end="url(#sqh)" style="--d:600"/>
+          <path class="draw" pathLength="1" d="M465 270H652" stroke="#fff" marker-end="url(#sq)" style="--d:750"/>
+          <path class="draw" pathLength="1" d="M80 330H262" stroke="#fff" marker-end="url(#sq)" style="--d:900"/>
+          <path class="draw" pathLength="1" d="M270 374H457" stroke="#fff" marker-end="url(#sq)" style="--d:1050"/>
+          <path class="draw" pathLength="1" d="M465 420C515 420 515 452 473 452" stroke="#FF6A13" marker-end="url(#sqh)" style="--d:1200"/>
+          <path class="draw" pathLength="1" d="M465 500H652" stroke="#FF6A13" marker-end="url(#sqh)" style="--d:1350"/>
+          <path class="draw" pathLength="1" d="M465 556H278" stroke="#fff" marker-end="url(#sq)" style="--d:1500"/>
+        </g>
+        <g>
+          <text class="msg" x="90" y="74">inicia a corrida</text>
+          <text class="msg" x="326" y="152">grava GPS na fila local</text>
+          <text class="msg" x="326" y="170" style="font-size:12.5px;fill:rgba(255,255,255,.6)">(funciona sem internet)</text>
+          <text class="msg hot" x="280" y="218">envia lotes assinados (HMAC)</text>
+          <text class="msg" x="475" y="260">grava pontos sem duplicar</text>
+          <text class="msg" x="90" y="320">finaliza</text>
+          <text class="msg" x="280" y="364">pede o resultado oficial</text>
+          <text class="msg hot" x="521" y="432">antifraude</text>
+          <text class="msg hot" x="521" y="450">+ cálculo de RP</text>
+          <text class="msg hot" x="475" y="490">atualiza zonas e equipe</text>
+          <text class="msg" x="290" y="546">resumo: pontos e zonas</text>
+        </g>
+      </svg>
+    </div>
+    <div class="seqside">
+      <div class="card formula key r" style="--i:2">
+        <div class="k">Pontos por zona (RP)</div>
+        <div class="eq">RP = metros válidos × 0,1 × <b>M<sub>esforço</sub></b> × M<sub>sequência</sub> × M<sub>fantasma</sub> × M<sub>grupo</sub> × M<sub>defesa</sub>
+          <small>Esforço = ritmo habitual ÷ ritmo da corrida, de 0,8 a 1,3. Teto de 300 RP por zona por dia.</small></div>
+      </div>
+      <div class="card rules r" style="--i:3">
+        <div class="k">Regras da zona</div>
+        <ul><li>Neutra: conquistada com cerca de 300 m</li><li>Com dono: troca com 110% da influência</li><li>Influência decai 10% ao dia</li></ul>
+      </div>
+      <div class="card rules r" style="--i:4">
+        <div class="k">Antifraude descarta</div>
+        <ul><li>Precisão pior que 30 m</li><li>Trechos acima de 40 km/h ou com saltos</li><li>Cadência incompatível e GPS simulado</li></ul>
+      </div>
+    </div>
+    <div class="src">Fonte: Seção 3.3 do artigo.</div>
+  </div>
+</section>
+
+<!-- 12 TELAS DE ENTRADA -->
+<section class="slide" data-name="Primeiros passos" aria-label="Telas de entrada">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Demonstração · Primeiros passos</div>
+    <h2 class="title r" style="--i:1">Em três toques, a pessoa <b>já tem um time</b></h2>
+    <div class="screens">
+      <div class="shot r" style="--i:2"><div class="phone"><img src="img/app/boas-vindas.png" alt="Tela de boas-vindas"></div><div class="cap"><span class="stepn">1</span><b>Boas-vindas</b><span>Os quatro mascotes apresentam o jogo.</span></div></div>
+      <div class="shot hot r" style="--i:3"><div class="phone"><img src="img/app/times.png" alt="Escolha do time"></div><div class="cap"><span class="stepn">2</span><b>Escolha do time</b><span>Antes mesmo de criar a conta.</span></div></div>
+      <div class="shot r" style="--i:4"><div class="phone"><img src="img/app/cerimonia.png" alt="Cerimônia de entrada"></div><div class="cap"><span class="stepn">3</span><b>Cerimônia</b><span>O rastro da pessoa ganha a cor do time.</span></div></div>
+      <div class="side">
+        <div class="card r" style="--i:5"><div class="k">4 equipes</div>
+          <div style="display:grid;gap:9px;margin-top:12px;font-size:15px">
+            <div style="display:flex;gap:10px;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:var(--striders);box-shadow:0 0 10px var(--striders)"></i>Neon Striders</div>
+            <div style="display:flex;gap:10px;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:var(--volt);box-shadow:0 0 10px var(--volt)"></i>Volt Runners</div>
+            <div style="display:flex;gap:10px;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:var(--owls);box-shadow:0 0 10px var(--owls)"></i>Night Owls</div>
+            <div style="display:flex;gap:10px;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:var(--coyotes);box-shadow:0 0 10px var(--coyotes)"></i>Urban Coyotes</div>
+          </div></div>
+        <div class="card r" style="--i:6"><h4>Pertencer primeiro</h4><p>O vínculo com a equipe vem antes do cadastro: é o que traz a pessoa de volta.</p></div>
+      </div>
+    </div>
+    <div class="src">Capturas do app no modo de demonstração, com dados fictícios identificados.</div>
+  </div>
+</section>
+
+<!-- 13 O JOGO NO MAPA -->
+<section class="slide" data-name="O jogo no mapa" aria-label="Mapa, nova corrida e resumo">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Demonstração · O jogo</div>
+    <h2 class="title r" style="--i:1">Cada corrida <b>pinta o mapa</b> com a cor do time</h2>
+    <div class="screens">
+      <div class="shot r" style="--i:2"><div class="phone">{{TELA_MAPA}}</div><div class="cap"><span class="stepn">1</span><b>Mapa da cidade</b><span>Território de cada equipe e zonas sob ataque.</span></div></div>
+      <div class="shot r" style="--i:3"><div class="phone"><img src="img/app/nova-corrida.png" alt="Nova corrida"></div><div class="cap"><span class="stepn">2</span><b>Nova corrida</b><span>Modo de jogo, GPS e Corrida Segura.</span></div></div>
+      <div class="shot hot r" style="--i:4"><div class="phone">{{TELA_RESUMO}}</div><div class="cap"><span class="stepn">3</span><b>Resumo</b><span>Pontos, multiplicadores e zonas.</span></div></div>
+      <div class="side">
+        <div class="card r" style="--i:5"><div class="k">Mapa limpo</div><h4>Regiões, não grade</h4><p>A grade de hexágonos fica no servidor; a pessoa vê áreas suaves por equipe.</p></div>
+        <div class="card r" style="--i:6"><div class="k">Resumo honesto</div><h4>Ponto explicado</h4><p>201 RP de base × 1,12 de esforço × 1,15 de sequência = 260 RP.</p></div>
+      </div>
+    </div>
+    <div class="src">Mapa real do entorno do Parque Flamboyant, em Goiânia (OpenStreetMap). Valores de demonstração.</div>
+  </div>
+</section>
+
+<!-- 14 CORRIDA AO VIVO -->
+<section class="slide" data-name="Corrida ao vivo" aria-label="Corrida ao vivo">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Demonstração · Corrida ao vivo</div>
+    <h2 class="title r" style="--i:1">Ao passar por uma zona, ela <b>muda de cor na hora</b></h2>
+    <div class="demo-wrap">
+      <div class="shot r pop" style="--i:2"><div class="phone xl">{{TELA_CORRIDA_XL}}</div></div>
+      <div class="steps">
+        <div class="card r" data-at="0-0.32" style="--i:3"><span class="n2">01</span><div><h4>O rastro se desenha</h4><p>Cada ponto de GPS entra na fila local, com ou sem sinal.</p></div></div>
+        <div class="card r" data-at="0.32-0.62" style="--i:4"><span class="n2">02</span><div><h4>Zona conquistada</h4><p>A zona disputada com os Coyotes passa para os Volt Runners.</p></div></div>
+        <div class="card r" data-at="0.62-0.84" style="--i:5"><span class="n2">03</span><div><h4>Pontos em tempo real</h4><p>A prévia usa as mesmas regras do servidor.</p></div></div>
+        <div class="card r" data-at="0.84-1.01" style="--i:6"><span class="n2">04</span><div><h4>O servidor confirma</h4><p>No fim, antifraude e pontos oficiais.</p></div></div>
+        <div class="card note r fade" style="--i:7;margin-top:6px"><span class="icbox acc"><svg class="ic"><use href="#i-flag"/></svg></span><p style="margin:0;font-size:15px;line-height:1.5;color:var(--ink-dark-2)">Vídeo gravado do fluxo como plano B, caso a demonstração ao vivo falhe.</p></div>
+      </div>
+    </div>
+    <div class="src">Animação do fluxo do app com percurso real de 2,02 km. Valores de demonstração.</div>
+  </div>
+</section>
+
+<!-- 15 ARENA E CLUBE -->
+<section class="slide" data-name="Arena e clube" aria-label="Arena e clube">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Demonstração · Motivos para voltar</div>
+    <h2 class="title r" style="--i:1">Metas coletivas dão um <b>motivo para correr amanhã</b></h2>
+    <div class="screens">
+      <div class="shot r" style="--i:2"><div class="phone"><img src="img/app/arena.png" alt="Arena"></div><div class="cap"><span class="stepn">1</span><b>Arena</b><span>Chefão da semana e missões do dia.</span></div></div>
+      <div class="shot hot r" style="--i:3"><div class="phone">{{TELA_FEED}}</div><div class="cap"><span class="stepn">2</span><b>Clube</b><span>Feed da crew com o “Bora!”.</span></div></div>
+      <div class="side" style="grid-template-columns:1fr 1fr;gap:14px">
+        <div class="card r" style="--i:4"><div class="k">Raid</div><h4>Chefão coletivo</h4><p>Cada metro corrido pela equipe tira vida do chefão da semana.</p></div>
+        <div class="card r" style="--i:5"><div class="k">Fuga</div><h4>Contra si mesmo</h4><p>Vencer o próprio ritmo vale 1,5× os pontos.</p></div>
+        <div class="card r" style="--i:6"><div class="k">Caça</div><h4>Baús no mapa</h4><p>Baús abertos a 25 m de distância.</p></div>
+        <div class="card r" style="--i:7"><div class="k">Liga do Bairro</div><h4>Ranking semanal</h4><p>Disputa entre vizinhos, com missões e medalhas.</p></div>
+        <div class="card r" style="--i:8;grid-column:1/-1"><div class="k">Ética</div><h4>Sem compras nem caixas de sorte</h4><p>Notificações honestas e sequência semanal com congelamento.</p></div>
+      </div>
+    </div>
+    <div class="src">Arena: captura do app. Clube: tela modelada com os componentes do app. Dados de demonstração.</div>
+  </div>
+</section>
+
+<!-- 16 TESTES -->
+<section class="slide" data-name="Testes" aria-label="Testes">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Resultados · Testes</div>
+    <h2 class="title r" style="--i:1"><b>Milhares de testes</b> a cada envio de código</h2>
+    <div class="tests">
+      <div class="pyr">
+        <svg viewBox="0 0 600 540" aria-hidden="true">
+          <path class="r fade" style="--i:2" d="M300 20 L380 140 H220 Z" fill="rgba(255,106,19,.9)"/>
+          <path class="r fade" style="--i:3" d="M216 146 H384 L452 248 H148 Z" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.2)"/>
+          <path class="r fade" style="--i:4" d="M144 254 H456 L524 356 H76 Z" fill="rgba(255,255,255,.11)" stroke="rgba(255,255,255,.16)"/>
+          <path class="r fade" style="--i:5" d="M72 362 H528 L596 464 H4 Z" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.12)"/>
+          <g text-anchor="middle">
+            <text class="tval" x="300" y="112" style="font-size:24px">62/62</text>
+            <text class="tlevel" x="300" y="186">Funções do servidor</text><text class="tval" x="300" y="226">112</text>
+            <text class="tlevel" x="300" y="294">Banco de dados</text><text class="tval" x="300" y="334">979/979</text>
+            <text class="tlevel" x="300" y="402">Unitários e de propriedade</text><text class="tval" x="300" y="442">1.706</text>
+          </g>
+          <g><text class="ttool" x="396" y="60">Ponta a ponta</text><text class="ttool" x="396" y="78" style="fill:rgba(255,255,255,.5)">Playwright</text></g>
+          <text class="ttool" x="300" y="502" text-anchor="middle">Jest · fast-check · pgTAP · Deno · Playwright</text>
+        </svg>
+      </div>
+      <div class="metrics">
+        <div class="card metric key r" style="--i:3"><strong>100<small>%</small></strong><span>das linhas do módulo de regras cobertas (98,0% dos ramos; meta de 90%)</span></div>
+        <div class="card metric r" style="--i:4"><strong>35<small>ms</small></strong><span>consulta de 2.000 zonas no percentil 95 (meta de 150 ms)</span></div>
+        <div class="card metric r" style="--i:5"><strong>508<small>/508</small></strong><span>controles com rótulo de acessibilidade em 67 telas auditadas</span></div>
+        <div class="card metric r" style="--i:6"><strong>89<small>/89</small></strong><span>ataques da auditoria de segurança bloqueados (OWASP Top 10)</span></div>
+        <div class="card metric r" style="--i:7"><strong>53<small>/56</small></strong><span>testes adversariais no navegador; as 3 falhas são de texto ampliado na web</span></div>
+        <div class="card metric r" style="--i:8"><strong>64<small>/65</small></strong><span>pares de cores acima do contraste mínimo (1 sem uso)</span></div>
+      </div>
+    </div>
+    <div class="src">Fonte: Tabela 3 do artigo. Integração (26/26), API ponta a ponta (56/56) e segurança (89/89) medidas na fase F5.</div>
+  </div>
+</section>
+
+<!-- 17 REQUISITOS ATENDIDOS -->
+<section class="slide" data-name="Requisitos atendidos" aria-label="Requisitos atendidos">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Resultados · Validação</div>
+    <h2 class="title r" style="--i:1"><b>Todos os 25 obrigatórios</b> funcionando; 40 de 61 requisitos completos</h2>
+    <div class="val">
+      <div class="card reqbar r" style="--i:2">
+        <div class="big"><strong>40</strong><span>de 61 requisitos implementados por completo</span></div>
+        <div class="bar">
+          <i style="width:65.6%;background:var(--acc);--i:0"></i>
+          <i style="width:27.9%;background:#B1B3B3;--i:1"></i>
+          <i style="width:3.3%;background:#6c7073;--i:2"></i>
+          <i style="width:3.3%;background:#0B0C10;--i:3"></i>
+        </div>
+        <div class="barlegend"><div><b>40</b><em style="background:var(--acc)"></em>implementados</div><div><b>17</b><em style="background:#B1B3B3"></em>parciais</div><div><b>2</b><em style="background:#6c7073"></em>não implementados</div><div><b>2</b><em style="background:#0B0C10"></em>fora do MVP</div></div>
+        <table class="tbl">
+          <tr><th>Tipo</th><th>Implementado</th><th>Parcial</th><th>Não impl.</th><th>Fora do MVP</th></tr>
+          <tr><td>Funcionais (27)</td><td>19</td><td>8</td><td>0</td><td>0</td></tr>
+          <tr><td>Não funcionais (15)</td><td>6</td><td>6</td><td>1</td><td>2</td></tr>
+          <tr><td>Regras de negócio (19)</td><td>15</td><td>3</td><td>1</td><td>0</td></tr>
+          <tr class="tot"><td>Total (61)</td><td>40</td><td>17</td><td>2</td><td>2</td></tr>
+        </table>
+      </div>
+      <div class="valside">
+        <div class="card key r" style="--i:3"><div class="p0"><strong>25/25</strong><div class="k">P0 atendidos<br>18 completos · 7 parciais</div></div><p style="margin-top:10px">Parcial: o núcleo funciona e a pendência está documentada.</p></div>
+        <div class="card r" style="--i:4"><div class="k">Testes externos</div><h4>7 equipes testaram</h4><p>Turmas de Teste de Software testaram o app toda semana contra a ERS.</p></div>
+        <div class="card r" style="--i:5"><div class="k">Usabilidade</div><h4>SUS pronto para aplicar</h4><p>Protocolo com 5 tarefas e questionário SUS (0 a 100); ainda não aplicado.</p></div>
+      </div>
+    </div>
+    <div class="src">Fonte: Tabela 4 do artigo. Não implementados: título de Prefeito e meta de desempenho medida em aparelho.</div>
+  </div>
+</section>
+
+<!-- 18 CONCLUSÃO -->
+<section class="slide" data-name="Conclusão" aria-label="Conclusão">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Conclusão e trabalhos futuros</div>
+    <h2 class="title r" style="--i:1">O jogo está pronto; falta <b>levar para a rua</b></h2>
+    <div class="concl">
+      <div class="card ccol key r" style="--i:2"><span class="icbox acc"><svg class="ic"><use href="#i-stamp"/></svg></span><h3>Contribuições</h3>
+        <ul><li>Pontuação por esforço relativo, justa entre níveis</li><li>Servidor autoritativo com antifraude</li><li>Um só módulo de regras no app e no servidor</li><li>Gravação sem internet, sem perder nem duplicar pontos</li></ul></div>
+      <div class="card ccol r" style="--i:3"><span class="icbox"><svg class="ic"><use href="#i-alert"/></svg></span><h3>Limitações</h3>
+        <ul><li>Funções da reformulação ainda não publicadas na nuvem</li><li>Segundo plano e notificações exigem versão compilada</li><li>Sem testes em aparelho, de carga e de bateria</li><li>SUS ainda não aplicado</li></ul></div>
+      <div class="card ccol r" style="--i:4"><span class="icbox"><svg class="ic"><use href="#i-arrow"/></svg></span><h3>Trabalhos futuros</h3>
+        <ul><li>Aplicar o SUS com usuários</li><li>Publicar servidor e versão compilada</li><li>Testes em aparelho e de carga</li><li>Atestação do aparelho</li><li>Estudo com corredores reais</li></ul></div>
+    </div>
+    <div class="card lesson r" style="--i:5"><span class="icbox"><svg class="ic"><use href="#i-history"/></svg></span><p><b>Lição:</b> fechar cada fase só com todos os testes passando evitou retrabalho e deu segurança para reformular o jogo inteiro na F7.</p></div>
+  </div>
+</section>
+
+<!-- 19 REFERÊNCIAS -->
+<section class="slide" data-name="Referências" aria-label="Referências">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Referências</div>
+    <h2 class="title r" style="--i:1">Principais referências</h2>
+    <div class="refs r fade" style="--i:2">
+      <p><b>Althoff, T.; White, R. W.; Horvitz, E.</b> (2016). Influence of Pokémon Go on physical activity. Journal of Medical Internet Research.</p>
+      <p><b>Anderson, D. J.</b> (2010). Kanban: successful evolutionary change for your technology business. Blue Hole Press.</p>
+      <p><b>Brasil</b> (2018). Lei nº 13.709 – Lei Geral de Proteção de Dados Pessoais (LGPD).</p>
+      <p><b>Brodsky, I.</b> (2018). H3: Uber's hexagonal hierarchical spatial index. Uber Engineering.</p>
+      <p><b>Brooke, J.</b> (1996). SUS: a quick and dirty usability scale. Usability Evaluation in Industry.</p>
+      <p><b>Claessen, K.; Hughes, J.</b> (2000). QuickCheck: a lightweight tool for random testing of Haskell programs. ICFP.</p>
+      <p><b>Clegg, D.; Barker, R.</b> (1994). Case method fast-track: a RAD approach. Addison-Wesley.</p>
+      <p><b>Cohn, M.</b> (2009). Succeeding with Agile. Addison-Wesley.</p>
+      <p><b>Deterding, S. et al.</b> (2011). From game design elements to gamefulness: defining gamification. MindTrek.</p>
+      <p><b>Guthold, R. et al.</b> (2018). Worldwide trends in insufficient physical activity from 2001 to 2016. The Lancet Global Health.</p>
+      <p><b>Hamari, J.; Koivisto, J.; Sarsa, H.</b> (2014). Does gamification work? HICSS.</p>
+      <p><b>Howe, K. B. et al.</b> (2016). Gotta catch'em all! Pokémon GO and physical activity among young adults. BMJ.</p>
+      <p><b>Krawczyk, H.; Bellare, M.; Canetti, R.</b> (1997). HMAC: keyed-hashing for message authentication. RFC 2104.</p>
+      <p><b>OWASP</b> (2021). OWASP Top 10.</p>
+      <p><b>Pressman, R. S.; Maxim, B. R.</b> (2021). Engenharia de software: uma abordagem profissional. 9. ed. AMGH.</p>
+      <p><b>Ryan, R. M.; Deci, E. L.</b> (2000). Self-determination theory and the facilitation of intrinsic motivation. American Psychologist.</p>
+      <p><b>Sailer, M. et al.</b> (2017). How gamification motivates. Computers in Human Behavior.</p>
+      <p><b>Sommerville, I.</b> (2019). Engenharia de software. 10. ed. Pearson.</p>
+      <p><b>WHO</b> (2020). WHO guidelines on physical activity and sedentary behaviour.</p>
+      <p><b>Zandbergen, P. A.</b> (2009). Accuracy of iPhone locations. Transactions in GIS.</p>
+    </div>
+    <div class="src">Lista completa no artigo.</div>
+  </div>
+</section>
+
+<!-- 20 AGRADECIMENTO -->
+<section class="slide thanks" data-name="Encerramento" aria-label="Agradecimento">
+  <div class="main dark">
+    <div class="mapbg" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="eyebrow r" style="--i:0"><span class="dot"></span>Obrigado</div>
+      <h1 class="r" style="--i:1">Bora pintar<br>a <b>cidade</b>?</h1>
+      <p class="lead r" style="--i:2">Obrigado pela atenção. Agradecemos à Profa. Dianne Dias Silva e às equipes de Teste de Software. Perguntas?</p>
+    </div>
+    <div class="card qr r" style="--i:3"><img src="img/qr-repo.svg" alt="QR code do repositório"><div><div class="k">Código e documentação</div><div class="v">github.com/GabryelGomes/<br>nomaderun</div></div></div>
+  </div>
+</section>
+
+<!-- 21 APÊNDICE · TABELAS -->
+<section class="slide" data-name="Apêndice · Dados" aria-label="Apêndice: tabelas por domínio">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Apêndice A · Modelo de dados completo</div>
+    <h2 class="title r" style="--i:1"><b>58 tabelas</b> agrupadas por domínio</h2>
+    <div class="apx r fade" style="--i:2">
+      <div class="card"><h4>Pessoas e acesso</h4><ul><li class="core">profiles</li><li>devices</li><li>privacy_zones</li><li>notifications</li><li>xp_ledger</li><li>telemetry_*</li></ul></div>
+      <div class="card"><h4>Corrida</h4><ul><li class="core">activities</li><li>activity_points</li><li>activity_zones</li><li>paint_marks</li><li>feed_items</li><li>kudos</li></ul></div>
+      <div class="card"><h4>Território</h4><ul><li class="core">zones</li><li>zone_events</li><li>zone_cells</li><li>landmarks</li><li>seasons</li></ul></div>
+      <div class="card"><h4>Equipes e jogo</h4><ul><li class="core">crews</li><li>crew_members</li><li>raids</li><li>league_*</li><li>missions</li><li>medals · chests</li></ul></div>
+    </div>
+    <div class="card r" style="--i:3;margin-top:16px;padding:18px 22px">
+      <div class="k">Esquema privado (só o servidor acessa)</div>
+      <p style="margin:8px 0 0;font-size:15px;color:#4a5057;font-family:ui-monospace,Menlo,monospace">rate_limits · faction_activity_cache · privacy_zone_masks · server_secrets</p>
+    </div>
+    <div class="src">Fonte: migrações em supabase/migrations. Segurança por linha (RLS) habilitada em todas as tabelas.</div>
+  </div>
+</section>
+
+<!-- 22 APÊNDICE · RF -->
+<section class="slide" data-name="Apêndice · Requisitos" aria-label="Apêndice: requisitos funcionais">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Apêndice B · Requisitos funcionais</div>
+    <h2 class="title r" style="--i:1">Os <b>27 RF</b> e a situação de cada um</h2>
+    <div class="rftable r fade" style="--i:2">{{RF_TABLE}}</div>
+    <div class="legend r fade" style="--i:3;margin-top:18px">
+      <span><i class="st ok"><svg><use href="#i-check"/></svg></i>Implementado (19)</span>
+      <span><i class="st warn"><svg><use href="#i-check"/></svg></i>Parcial (8)</span>
+    </div>
+    <div class="src">Fonte: ERS e Tabela 4 do artigo.</div>
+  </div>
+</section>
+
+<!-- 23 APÊNDICE · SEGURANÇA -->
+<section class="slide" data-name="Apêndice · Segurança" aria-label="Apêndice: segurança">
+  <div class="main dark">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Apêndice C · Segurança e privacidade</div>
+    <h2 class="title r" style="--i:1">Quatro barreiras entre o aparelho e o <b>ponto oficial</b></h2>
+    <div class="secflow">
+      <div class="card r" style="--i:2"><span class="icbox"><svg class="ic"><use href="#i-lock"/></svg></span><div class="k" style="margin-top:14px">1 · Identidade</div><h4>Login com JWT</h4><p>Cada pedido carrega a sessão da pessoa, conferida pelo Supabase Auth.</p></div>
+      <div class="card r" style="--i:3"><span class="icbox"><svg class="ic"><use href="#i-db"/></svg></span><div class="k" style="margin-top:14px">2 · Banco</div><h4>Segurança por linha</h4><p>Políticas RLS em todas as tabelas; a chave de serviço só existe nas funções.</p></div>
+      <div class="card key r" style="--i:4"><span class="icbox acc"><svg class="ic"><use href="#i-shield"/></svg></span><div class="k" style="margin-top:14px">3 · Integridade</div><h4>HMAC-SHA256 por aparelho</h4><p>Lotes de GPS assinados; o servidor confere assinatura, ordem e duplicidade.</p></div>
+      <div class="card r" style="--i:5"><span class="icbox"><svg class="ic"><use href="#i-alert"/></svg></span><div class="k" style="margin-top:14px">4 · Abuso</div><h4>Antifraude e limites</h4><p>Velocidade, saltos, cadência, GPS simulado e limite de pedidos (erro 429).</p></div>
+    </div>
+    <div class="card sdt r" style="--i:6">
+      <span class="icbox"><svg class="ic"><use href="#i-people"/></svg></span>
+      <p><b>LGPD:</b> idade mínima, consentimentos separados, zonas de privacidade que escondem casa e trabalho, exportação dos dados e exclusão da conta.</p>
+    </div>
+    <div class="src">Auditoria adversarial guiada pelo OWASP Top 10: 89/89 ataques bloqueados (fase F5).</div>
+  </div>
+</section>
+
+<!-- 24 APÊNDICE · CI/CD -->
+<section class="slide" data-name="Apêndice · CI/CD" aria-label="Apêndice: integração contínua">
+  <div class="main light">
+    <div class="eyebrow r" style="--i:0"><span class="dot"></span>Apêndice D · Integração e entrega contínuas</div>
+    <h2 class="title r" style="--i:1">Nenhum código entra sem passar por <b>seis portões</b></h2>
+    <div class="pipe">
+      <svg viewBox="0 0 1144 300" aria-hidden="true">
+        <line x1="40" y1="160" x2="1100" y2="160" stroke="rgba(11,12,16,.12)" stroke-width="2"/>
+        <line class="draw" pathLength="1" x1="40" y1="160" x2="1100" y2="160" stroke="#FF6A13" stroke-width="2" style="--d:300"/>
+        <circle class="traveler" r="6" fill="#FF6A13" style="offset-path:path('M40 160H1100')"/>
+        <text x="40" y="60" class="lbl">Pull request</text>
+        <text x="1100" y="60" class="lbl" text-anchor="end">Pronto para a main</text>
+      </svg>
+      <div class="card pstep r" style="--i:2;left:0"><b>Tipos</b><span>TypeScript sem erro</span></div>
+      <div class="card pstep r" style="--i:3;left:165px"><b>ESLint</b><span>análise estática</span></div>
+      <div class="card pstep key r" style="--i:4;left:330px"><b>Jest</b><span>≥ 90% de cobertura no domínio</span></div>
+      <div class="card pstep r" style="--i:5;left:495px"><b>Deno</b><span>testes das funções</span></div>
+      <div class="card pstep r" style="--i:6;left:660px"><b>pgTAP</b><span>banco e políticas</span></div>
+      <div class="card pstep r" style="--i:7;left:825px"><b>Web</b><span>gera a versão de navegador</span></div>
+      <div class="card pstep r" style="--i:8;left:994px"><b>Merge</b><span>revisão aprovada</span></div>
+    </div>
+    <div class="deploy">
+      <div class="card r" style="--i:9"><span class="icbox"><svg class="ic"><use href="#i-build"/></svg></span><div><h4>EAS Update</h4><p>Atualização do app pelo Expo Go, sem nova instalação.</p></div></div>
+      <div class="card r" style="--i:10"><span class="icbox"><svg class="ic"><use href="#i-panel"/></svg></span><div><h4>Versão web</h4><p>Painel de moderação e demonstração no navegador.</p></div></div>
+      <div class="card r" style="--i:11"><span class="icbox"><svg class="ic"><use href="#i-db"/></svg></span><div><h4>Supabase</h4><p>Migrações e funções publicadas em ordem.</p></div></div>
+    </div>
+    <div class="src">GitHub Actions: 69 execuções entre outubro e novembro de 2026.</div>
+  </div>
+</section>
